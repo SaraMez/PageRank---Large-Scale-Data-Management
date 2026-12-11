@@ -10,7 +10,7 @@
 > Sur le graphe complet (163 M de liens), le temps par itération passe de **48,6 s** (2 workers) à **17,4 s**
 > (6 workers) : accélération **2,8×** pour un idéal de 3×. PR et PPR ont des temps identiques au bruit près.
 
-## 🎯 Objectif du projet
+##  Objectif du projet
 
 Deux calculs sur le graphe des liens de Wikipedia, en **PySpark DataFrame** (ni RDD, ni GraphFrames) :
 
@@ -19,7 +19,7 @@ Deux calculs sur le graphe des liens de Wikipedia, en **PySpark DataFrame** (ni 
 
 Puis une expérience : si le cluster grossit (2, 4, 6 workers, mêmes machines), le calcul va-t-il plus vite, et de combien ?
 
-## 📋 Structure du dépôt
+## Structure du dépôt
 
 | Élément | Rôle |
 |---|---|
@@ -31,7 +31,7 @@ Puis une expérience : si le cluster grossit (2, 4, 6 workers, mêmes machines),
 | `tests/test_small.py` | validation sur petit graphe contre numpy et `networkx.pagerank` |
 | `results/` | JSON de mesures et plans d'exécution de chaque run (sans les parquet) |
 
-## 🔬 Méthodologie
+## Méthodologie
 
 ### Algorithme
 
@@ -156,7 +156,7 @@ pages et 78,2 % de la masse. Nous avons retenu **f = 10** (pages nettement plus 
 Le seuil sur le PPR ne suffit pas : le rapport explose pour les pages au **PR minuscule** (presque aucun lien
 entrant), voir l'analyse en Résultats 2. `ratio.py --pr-floor 1` ajoute un plancher `PR(p) ≥ 1/N` pour les écarter.
 
-## ✅ Validation sur petit graphe (mesurée)
+## Validation sur petit graphe (mesurée)
 
 Graphe jouet : 2 939 pages, 12 311 liens, 396 pages sans lien sortant, auto-liens, ids jusqu'à 6·10⁷, titres avec
 guillemets et antislash. Spark 4.3.0 en mode local, P = 8, AQE désactivé.
@@ -188,7 +188,7 @@ HashAggregate(keys=[id], functions=[sum(c), max(dang)])
          +- Project [id, 0.0 AS c, dang] <- Scan ExistingRDD
 ```
 
-## 🚀 Exécution
+##  Exécution
 
 Toutes les commandes Google Cloud sont dans **un seul script**, `scripts/gcp.sh`, avec une sous-commande par étape
 (la configuration commune est en tête du fichier : région, machine `n2-standard-4`, 96 partitions, 3 répétitions).
@@ -419,11 +419,8 @@ Plan physique d'une itération mesuré **sur le cluster** (96 partitions, AQE d�
   aux pannes, tout le job échouait. Correction : les mesures sont écrites **avant** cette étape, et les titres ne
   sont cherchés que pour les 20 ids retenus.
 
-### 6. Bonus : 2008
 
-Non réalisé.
-
-## ⚠️ Limites
+## Limites
 
 - **Seuil PPR/PR** : le top 20 publié utilise PPR ≥ 10/N sans plancher sur le PR ; il est dominé par des pages
   n'ayant que Nantes comme source (analyse en Résultats 2). Le classement avec plancher PR ≥ 1/N
@@ -437,7 +434,7 @@ Non réalisé.
   sur le graphe complet, voir Difficultés).
 - **Bonus 2008** non réalisé.
 
-## 📚 Références
+##  Références
 
 Brin & Page 1998 · Page, Brin, Motwani, Winograd 1999 · Haveliwala 2002 · Gleich 2015 · Zaharia et al. 2012 (NSDI) ·
 Armbrust et al. 2015 (Spark SQL) · Consonni, Laniado, Montresor 2019 (WikiLinkGraphs).
