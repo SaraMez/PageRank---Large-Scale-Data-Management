@@ -1,13 +1,13 @@
 # PageRank et PageRank personnalisé (Nantes) sur Google Cloud Dataproc : PySpark DataFrame
 
 **Projet** : pagerank-wikipedia
-**Noms** : Sara Meziane 
+**Nom** : Sara Meziane
+**Dépôt** : https://github.com/SaraMez/PageRank---Large-Scale-Data-Management
 **Dataset** : WikiLinkGraphs, Wikipedia EN, 1er mars 2018 (`enwiki.wikilink_graph.2018-03-01.csv.gz`, 2,4 Go compressé)
 **Date** : Décembre 2026
 **Région GCP** : europe-west1
 
-
-##  Objectif du projet
+## Objectif du projet
 
 Deux calculs sur le graphe des liens de Wikipedia, en **PySpark DataFrame** (ni RDD, ni GraphFrames) :
 
@@ -16,19 +16,21 @@ Deux calculs sur le graphe des liens de Wikipedia, en **PySpark DataFrame** (ni 
 
 Puis une expérience : si le cluster grossit (2, 4, 6 workers, mêmes machines), le calcul va-t-il plus vite, et de combien ?
 
-##  Structure du dépôt
+## Structure du dépôt
 
 | Élément | Rôle |
 |---|---|
-| `pyspark_df/convert.py` | `.csv.gz` → parquet (`links`, `titles`), échantillonnage optionnel |
-| `pyspark_df/pagerank_core.py` | PR / PPR : co-partitionnement, un seul Exchange par itération, lignée coupée, mesures, plans |
-| `pyspark_df/ratio.py` | rapport PPR/PR avec seuil sur le PPR et balayage du seuil |
+| `pyspark_df/convert.py` | conversion du fichier `.csv.gz` en parquet (`links`, `titles`), échantillonnage optionnel |
+| `pyspark_df/pagerank_core.py` | calcul du PR et du PPR, enregistrement des temps et des plans d'exécution |
+| `pyspark_df/ratio.py` | classement par rapport PPR/PR et étude du seuil |
 | `scripts/gcp.sh` | toutes les commandes Google Cloud en un script : `setup`, `cluster`, `convert`, `run` (3 répétitions), `resize`, `ratio`, `fetch`, `delete` |
-| `create_individual_graphs.py` | moyenne, écart-type, CV sur 3 mesures ; `graph1`…`graph4` et `results_full_times.txt` |
-| `tests/test_small.py` | validation sur petit graphe contre numpy et `networkx.pagerank` |
-| `results/` | JSON de mesures et plans d'exécution de chaque run (sans les parquet) |
+| `create_individual_graphs.py` | moyenne, écart-type et coefficient de variation sur les 3 mesures ; graphiques 1 à 4 et `results_full_times.txt` |
+| `tests/test_small.py` | comparaison avec numpy et networkx sur un petit graphe |
+| `results/` | JSON de mesures et plans d'exécution de chaque run |
 
-##  Méthodologie
+Le graphique 5 (temps total) additionne la préparation et les 20 itérations à partir des mêmes moyennes.
+
+## Méthodologie
 
 ### Algorithme
 
@@ -38,37 +40,37 @@ Puis une expérience : si le cluster grossit (2, 4, 6 workers, mêmes machines),
 r(p) <- (1 - d)·v(p) + d·( Σ_{u→p} r(u)/deg(u) + v(p)·D )
 ```
 
-- `D` = somme des rangs des pages sans lien sortant, redistribuée selon v (le rang n'est pas perdu).
-- **PageRank** : v(p) = 1/N (N = pages sources et cibles). **PPR** : v(Nantes) = 1, v = 0 ailleurs.
-- r₀ = v, **20 itérations**. La somme des rangs reste égale à 1 : elle est vérifiée à chaque itération.
+- `D` est la somme des rangs des pages sans lien sortant. Elle est redistribuée selon v, donc aucun rang n'est perdu.
+- **PageRank** : v(p) = 1/N pour toutes les pages (N = pages sources et cibles). **PPR** : v(Nantes) = 1, v = 0 ailleurs.
+- Les rangs partent de r₀ = v et on fait **20 itérations**. La somme des rangs doit rester égale à 1 : elle est
+  vérifiée à chaque itération.
 
-### Phase 1 : validation sur petit graphe, puis 10 % des données
+### Phase 1 : validation sur 10 % des données
 
-Avant de lancer le jeu complet, validation de l'implémentation, des mesures et des scripts sur :
+Avant de lancer le graphe complet, nous avons travaillé sur un échantillon de 10 %. Pour ne pas fausser les degrés
+sortants, l'échantillon ne tire pas des lignes au hasard : `convert.py --fraction 0.1` garde 10 % des pages sources
+(choisies par hachage de leur id) avec **toutes** leurs listes de liens, plus la page Nantes.
 
-- un petit graphe synthétique comparé à numpy et à `networkx.pagerank` (section _Validation_) ;
-- **10 % des données** : `convert.py --fraction 0.1` garde les listes de liens **complètes** de 10 % des pages sources
-  (tirées par hachage de l'id) plus `Nantes`. Un échantillon de lignes au hasard amputerait chaque liste de liens
-  de 90 % et fausserait les degrés sortants.
+L'échantillon contient **4 622 235 pages** (dont 1 366 593 pages sources) et **16 352 528 liens**. Il a servi à
+vérifier sur le cluster que la somme des rangs restait à 1, qu'il n'y avait qu'un seul shuffle par itération et que le
+partitionnement était conservé, avant de dépenser du temps de calcul sur le graphe entier. **Les mesures présentées
+dans les résultats portent uniquement sur le graphe complet.**
 
-Résultat de l'échantillon 10 % : **4 622 235 pages** (dont 1 366 593 pages sources) et **16 352 528 liens**.
-Il a servi à valider le pipeline sur le cluster (somme des rangs à 1 à 10⁻¹² près, un seul Exchange par itération,
-96 partitions conservées après checkpoint) avant de lancer le graphe complet.
+### Phase 2 : mesures sur le graphe complet (3 mesures par configuration)
 
-### Phase 2 : expériences (3 mesures par configuration)
+| Configuration | Calculs | Mesures | Jeu de données |
+|---|---|---|---|
+| 2 workers | PageRank, PPR | 3 + 3 | graphe complet |
+| 4 workers | PageRank, PPR | 3 + 3 | graphe complet |
+| 6 workers | PageRank, PPR | 3 + 3 | graphe complet |
 
-| Configuration | Calcul | Mesures | Jeu de données | Statut |
-|---|---|---|---|---|
-| 2 workers | PageRank, PPR | 3 + 3 | 10 %, puis complet | ✅ fait |
-| 4 workers | PageRank, PPR | 3 + 3 | 10 %, puis complet | ✅ fait |
-| 6 workers | PageRank, PPR | 3 + 3 | 10 %, puis complet | ✅ fait |
+Soit 18 exécutions au total. Chaque mesure est faite dans une application Spark neuve (`--run 1`, `2`, `3`). On
+enregistre séparément la **préparation** (lecture du parquet, construction des listes de liens, partitionnement, rangs
+initiaux) et le **temps moyen d'une itération** (sur les 20 itérations). `create_individual_graphs.py` calcule la
+moyenne, l'écart-type et le **coefficient de variation** (CV = écart-type / moyenne), et signale les mesures dont le
+CV dépasse 10 %.
 
-Protocole : chaque (configuration × calcul) est mesuré **3 fois**, chaque mesure dans une application Spark neuve
-(`--run 1`, `2`, `3`). On enregistre la **préparation** (lecture parquet, listes de liens, partitionnement, rangs
-initiaux) **séparée** du temps par itération (moyenne sur les 20 itérations). `create_individual_graphs.py` calcule la
-moyenne, l'écart-type et le **coefficient de variation** (CV = écart-type / moyenne) et avertit si CV > 10 %.
-
-## ⚙️ Configuration technique
+## Configuration technique
 
 ### Infrastructure GCP
 
@@ -80,11 +82,14 @@ Workers: 2, 4, 6 (cluster agrandi avec scripts/gcp.sh resize : mêmes machines)
 Région: europe-west1
 Zone: europe-west1-b
 Image: Dataproc 2.2 (Debian 12)
-Disque des workers: 300 Go pd-standard
-Garde-fous budget: --max-idle=60m --max-age=10h
+Disque: 100 Go par worker, 50 Go pour le maître
+Garde-fous budget: --max-idle=60m --max-age=10h (suppression automatique du cluster)
 ```
 
 ### Paramètres Spark
+
+Chaque worker accueille deux exécuteurs de 2 cœurs (4 Go de mémoire et 1 Go de marge), soit 4, 8 puis 12 exécuteurs.
+L'allocation dynamique est désactivée pour que le nombre d'exécuteurs soit le même d'une mesure à l'autre.
 
 ```bash
 # Paramètres communs (identiques pour 2, 4 et 6 workers)
@@ -93,108 +98,129 @@ spark.executor.memory = 4g
 spark.executor.memoryOverhead = 1g
 spark.executor.instances = 4 | 8 | 12     # 2 par worker
 spark.dynamicAllocation.enabled = false   # nombre d'exécuteurs fixe : mesures comparables, localCheckpoint sûr
-spark.sql.shuffle.partitions = 96         # P, identique partout
+spark.sql.shuffle.partitions = 96         # nombre de partitions, identique partout (voir ci-dessous)
 spark.sql.autoBroadcastJoinThreshold = -1 # pas de broadcast : la jointure repose sur le co-partitionnement
-spark.sql.adaptive.enabled = false        # AQE désactivé par défaut (voir plus bas)
+spark.sql.adaptive.enabled = false        # AQE désactivée (voir plus bas)
 spark.sql.optimizer.runtime.bloomFilter.enabled = false
 ```
 
-### Le piège du `.gz`
+### Pourquoi 96 partitions
 
-Un `.gz` n'est pas découpable : Spark le lit avec **une seule tâche**, quelle que soit la taille du cluster.
-Choix fait : **conversion unique** (`convert.py`) du `.gz` vers parquet découpé en 96 fichiers, puis
-`repartition(96)` immédiatement après la lecture. La lecture mono-tâche est payée **une fois**, hors des mesures
-2/4/6 workers. Tout le reste (PR, PPR, 2008) part du parquet.
+Une partition est un morceau des données traité par une tâche. Le nombre de partitions décide donc du nombre de
+tâches par étape, et de leur répartition sur les cœurs. Nous l'avons fixé à **96** pour trois raisons.
 
-### Co-partitionnement sans `partitionBy`
+1. **Des vagues de tâches équilibrées.** Les exécuteurs disposent de 8 cœurs à 2 workers, 16 à 4 workers et 24 à
+   6 workers. 96 est divisible par 8, 16 et 24 : chaque étape se fait en exactement 12, 6 ou 4 vagues de tâches, et
+   tous les cœurs travaillent jusqu'à la dernière vague. Avec la valeur par défaut de Spark (200), qui n'est divisible ni
+   par 16 ni par 24, la dernière vague serait incomplète et une partie des cœurs attendrait sans rien faire.
+2. **Des partitions de taille raisonnable.** Avec 163 millions de liens, chaque partition contient environ
+   1,7 million de liens, ce qui tient dans la mémoire d'un exécuteur sans créer une multitude de petites tâches dont
+   le coût de lancement dominerait.
+3. **La même valeur partout.** Le co-partitionnement expliqué ci-dessous ne fonctionne que si la table des liens et la
+   table des rangs ont **exactement le même nombre de partitions**. Fixer `spark.sql.shuffle.partitions = 96` pour
+   toutes les étapes le garantit. Garder 96 dans les trois configurations rend aussi les plans et les mesures
+   comparables : seul le nombre de machines change.
 
-Deux DataFrames sortis d'un `groupBy`/`distinct` sur leur clé, avec le même `shuffle.partitions`, ont la même
-partition `HashPartitioning(clé, P)`. Pour une jointure sur ces clés, Spark voit les deux côtés compatibles et
-**n'ajoute aucun Exchange** (c'est la jointure « narrow » du cours).
+La conversion (`convert.py`) écrit d'ailleurs le parquet en 96 fichiers, avec `repartition(96)`.
 
-- `links (src, deg, dsts)` : `groupBy(src)` + `collect_set(dst)`, persisté `MEMORY_AND_DISK`.
-- `ranks (id, rank, dang)` : sortie du `groupBy(id)` de l'itération précédente.
-- Une itération : jointure locale `links ⋈ ranks`, `explode(dsts)`, contribution `rank/deg`, union avec une
-  contribution nulle par page, puis `groupBy(id)` : **le seul Exchange**.
-- La masse `D` et la somme des rangs sont calculées par un petit job d'agrégation séparé après chaque itération
-  (un scalaire ramené au driver) : il n'est pas dans le plan de l'itération et son temps est mesuré à part.
+### Lecture du fichier compressé `.gz`
 
-**Pourquoi le broadcast est désactivé** : sur un petit graphe, Catalyst diffuse les rangs à toutes les tâches et
-les arêtes ne bougent jamais. Sur Wikipedia les rangs sont trop gros pour cela ; on désactive donc le broadcast
-pour que la jointure repose bien sur le co-partitionnement, ce que le sujet demande de prouver.
+Un fichier `.gz` n'est pas découpable : pour lire la fin, il faut décompresser tout ce qui précède. Spark le lit donc
+avec **une seule tâche**, quelle que soit la taille du cluster. Nous avons fait une **conversion unique** :
+`convert.py` lit le `.gz`, répartit aussitôt les lignes en 96 partitions avec `repartition(96)` et écrit le résultat
+en parquet. La lecture sur un seul cœur n'est payée qu'**une fois**, en dehors des mesures. Tous les calculs partent
+ensuite du parquet, qui se lit en parallèle.
+
+### Éviter le shuffle de la jointure par le partitionnement
+
+**Le problème.** Une itération doit joindre la table des liens (qui pointe vers qui) avec la table des rangs (le rang
+actuel de chaque page), sur l'identifiant de la page source. Pour joindre deux tables, Spark doit placer les lignes
+qui ont la même clé dans la même partition. Par défaut, il redistribue donc les **deux** tables par le réseau avant la
+jointure : c'est un *shuffle*, qui apparaît comme un `Exchange` dans le plan. Avec ensuite le regroupement des
+contributions par page de destination, une itération ferait **trois** shuffles, et la table des liens, la plus
+grosse, serait renvoyée sur le réseau vingt fois.
+
+**L'idée.** Si les deux tables sont **déjà** partitionnées de la même manière sur la clé de jointure, la ligne de la
+page k se trouve dans la même partition (numéro hash(k) mod 96) des deux côtés. Spark joint alors la partition i des
+liens avec la partition i des rangs, sans rien redistribuer : la jointure devient une opération locale.
+
+**Comment nous l'obtenons sans `partitionBy`.** Les DataFrames n'ont pas de `partitionBy` comme les RDD, mais une
+agrégation laisse ses résultats partitionnés par hachage de la clé de regroupement, en `spark.sql.shuffle.partitions`
+partitions.
+
+- `links (src, deg, dsts)` : construit **une fois** par `groupBy(src)` + `collect_set(dst)`, puis mis en cache
+  (`MEMORY_AND_DISK`). Il est partitionné par `hash(src)` en 96 partitions et ne bouge plus.
+- `ranks (id, rank, dang)` : à chaque itération, c'est la sortie du `groupBy(id)` de l'itération précédente. Il est
+  partitionné par `hash(id)` en 96 partitions.
+- La jointure se fait sur `src = id` : même fonction de hachage, même nombre de partitions. Spark constate que les
+  deux côtés satisfont déjà la distribution demandée et **n'insère aucun `Exchange`**.
+
+**Ce qui reste.** Le seul shuffle d'une itération est le `groupBy(id)` qui additionne les contributions reçues par
+chaque page de destination. Il est indispensable, puisque les contributions d'une page viennent de partout. Et il
+produit directement les nouveaux rangs, déjà partitionnés par `hash(id)` en 96 partitions, prêts pour la jointure de
+l'itération suivante.
+
+Une itération complète enchaîne donc : jointure locale `links ⋈ ranks`, `explode(dsts)`, contribution `rank/deg`,
+union avec une contribution nulle pour chaque page (pour garder les pages sans lien entrant), puis `groupBy(id)`, le
+seul `Exchange`. La masse `D` et la somme des rangs sont calculées après chaque itération par une petite agrégation à
+part (un nombre renvoyé au driver), qui ne fait pas partie du plan de l'itération et dont le temps est mesuré séparément.
+
+Deux réglages sont nécessaires pour que cela tienne :
+
+- **Broadcast désactivé.** Sur un petit graphe, Spark choisirait d'envoyer la table des rangs en entier à chaque tâche
+  (broadcast). La jointure ne dépendrait plus du partitionnement, et on ne pourrait pas montrer le co-partitionnement
+  demandé par le sujet. Sur Wikipedia, les rangs sont de toute façon trop gros pour être diffusés.
+- **AQE désactivée.** L'exécution adaptative peut fusionner des partitions en cours de route, ce qui désaligne les
+  deux tables et fait réapparaître un shuffle (voir l'observation plus bas).
 
 ### Coupure de la lignée
 
-`localCheckpoint(eager=True)` à chaque itération : il exécute l'itération et remplace le plan par un
-`Scan ExistingRDD`. Il **conserve le partitionnement** tant que l'AQE n'a pas modifié le plan. Limite : un
-`localCheckpoint` stocke sur les exécuteurs et n'est pas tolérant aux pannes ; la perte d'un exécuteur fait échouer
-le job. Un checkpoint à chaque itération est plus coûteux qu'un checkpoint tous les 5 itérations, mais plus simple
-et sans lignée à rejouer.
+Sans précaution, le plan d'une itération contient celui de toutes les itérations précédentes et grossit à chaque tour.
+Nous appelons `localCheckpoint(eager=True)` à la fin de chaque itération : les rangs sont calculés, stockés sur les
+exécuteurs, et le plan repart d'un simple `Scan ExistingRDD`. Le checkpoint **conserve le partitionnement**
+(96 partitions, vérifié à chaque exécution), tant que l'AQE ne modifie pas le plan. Sa limite : les données ne sont pas
+répliquées, donc la perte d'un exécuteur fait échouer tout le calcul. Un checkpoint à chaque itération coûte un peu
+plus qu'un checkpoint toutes les 5 itérations, mais reste plus simple et n'oblige jamais à rejouer une lignée.
 
 ### AQE : observation (Spark 4.3.0, mode local, graphe jouet)
 
 | `--aqe` | Exchange par itération | Partitions des rangs après checkpoint |
 |---|---|---|
-| `off` (défaut) | **1** | 8 (= P) |
-| `on` | 2 | **1** : les partitions du shuffle sont fusionnées, le co-partitionnement est perdu |
+| `off` (défaut) | **1** | 8 (= nombre de partitions choisi) |
+| `on` | 2 | **1** : les partitions sont fusionnées, le co-partitionnement est perdu |
 | `on-nocoalesce` | 2 | 8, mais un Exchange réapparaît côté rangs de la jointure |
 
-Cause interne non étudiée. Observation faite en local sur le graphe jouet uniquement, **pas refaite sur le
-cluster** : les benchmarks ont tous été mesurés avec l'AQE désactivée.
+Nous n'avons pas étudié la cause interne. Cette observation a été faite en local sur le graphe jouet seulement, et pas
+refaite sur le cluster : toutes les mesures ont été faites avec l'AQE désactivée.
 
-### Seuil du rapport PPR/PR
+## Validation sur petit graphe
 
-On classe par `PPR(p)/PR(p)` parmi les pages avec `PPR(p) ≥ τ = f/N`. Référence naturelle : les rangs somment
-à 1 sur N pages, donc **1/N est le rang d'une page moyenne**. `PPR(p) ≥ f/N` veut dire « depuis Nantes, p est
-visitée au moins f fois plus qu'une page moyenne ». Le balayage mesuré sur le graphe complet (section Résultats 2)
-montre ce que chaque facteur garde : f = 1 garde 6,4 % des pages et 93,7 % de la masse PPR, f = 10 garde 1 % des
-pages et 78,2 % de la masse. Nous avons retenu **f = 10** (pages nettement plus visitées depuis Nantes que la moyenne).
-
-Le seuil sur le PPR ne suffit pas : le rapport explose pour les pages au **PR minuscule** (presque aucun lien
-entrant), voir l'analyse en Résultats 2. `ratio.py --pr-floor 1` ajoute un plancher `PR(p) ≥ 1/N` pour les écarter.
-
-##  Validation sur petit graphe (mesurée)
-
-Graphe jouet : 2 939 pages, 12 311 liens, 396 pages sans lien sortant, auto-liens, ids jusqu'à 6·10⁷, titres avec
-guillemets et antislash. Spark 4.3.0 en mode local, P = 8, AQE désactivé.
+Graphe jouet : 2 939 pages, 12 311 liens, 396 pages sans lien sortant, liens d'une page vers elle-même, identifiants
+jusqu'à 6·10⁷, titres avec guillemets et antislash. Spark 4.3.0 en mode local, 8 partitions, AQE désactivée.
 
 | Contrôle | PR | PPR |
 |---|---|---|
-| 20 itérations vs implémentation numpy de la même formule (écart max) | 4,4e-16 | 1,7e-16 |
-| 200 itérations vs `networkx.pagerank` (convergé, `personalization`) | 9,8e-14 | 6,9e-13 |
+| 20 itérations contre une implémentation numpy de la même formule (écart max) | 4,4e-16 | 1,7e-16 |
+| 200 itérations contre `networkx.pagerank` (convergé, avec `personalization`) | 9,8e-14 | 6,9e-13 |
 | Écart max de la somme des rangs à 1 | 4,4e-15 | 6,7e-16 |
-| Exchange par itération (itérations 0, 1, 19) | 1, 1, 1 | 1, 1, 1 |
+| Exchange par itération (itérations 0, 1 et 19) | 1, 1, 1 | 1, 1, 1 |
 
 ```bash
 python tests/test_small.py        # rejoue ces contrôles (AQE : --aqe off|on|on-nocoalesce)
 ```
 
-Plan physique d'une itération en régime stationnaire (rangs issus d'un checkpoint), graphe jouet :
+Les écarts sont au niveau de l'arrondi des nombres flottants : l'implémentation calcule bien la formule demandée.
 
-```
-HashAggregate(keys=[id], functions=[sum(c), max(dang)])
-+- Exchange hashpartitioning(id, 8)                      <-- le SEUL Exchange
-   +- HashAggregate(keys=[id], functions=[partial_sum(c), partial_max(dang)])
-      +- Union
-         :- Project [id, rank / deg AS c, 0 AS dang]
-         :  +- Generate explode(dsts)
-         :     +- Project [deg, dsts, rank]
-         :        +- ShuffledHashJoin [src], [id], Inner, BuildRight      <-- pas d'Exchange sous la jointure
-         :           :- Filter ... InMemoryTableScan [src, deg, dsts]     (liens persistés)
-         :           +- Project [id, rank] <- Filter <- Scan ExistingRDD  (rangs checkpointés)
-         +- Project [id, 0.0 AS c, dang] <- Scan ExistingRDD
-```
+## Exécution
 
-##  Exécution
-
-Toutes les commandes Google Cloud sont dans **un seul script**, `scripts/gcp.sh`, avec une sous-commande par étape
-(la configuration commune est en tête du fichier : région, machine `n2-standard-4`, 96 partitions, 3 répétitions).
+Toutes les commandes Google Cloud sont dans **un seul script**, `scripts/gcp.sh`, avec une sous-commande par étape. La
+configuration commune (région, machine `n2-standard-4`, 96 partitions, 3 répétitions) est en tête du fichier.
 
 ```bash
 pip install -r requirements.txt
-export PROJECT=ID_DU_PROJET BUCKET=pagerank-wiki-TONNOM-12345      # BUCKET unique au monde
+export PROJECT=ID_DU_PROJET BUCKET=NOM_DU_BUCKET    # le nom du bucket doit être unique
 
-bash scripts/gcp.sh setup "LIEN_ZENODO"        # bucket + code + données (une fois)
+bash scripts/gcp.sh setup "LIEN_ZENODO"        # bucket, code et données (une fois)
 bash scripts/gcp.sh cluster 2                  # cluster à 2 workers
 bash scripts/gcp.sh convert 0.1 data10         # .gz -> parquet, 10 % (validation)
 bash scripts/gcp.sh convert 1.0 data100        # .gz -> parquet, graphe complet (une fois, ~55 min)
@@ -203,14 +229,14 @@ bash scripts/gcp.sh run data100 2n 4           # 3 répétitions x (PR, PPR) ; 4
 bash scripts/gcp.sh resize 4 && bash scripts/gcp.sh run data100 4n 8
 bash scripts/gcp.sh resize 6 && bash scripts/gcp.sh run data100 6n 12
 
-bash scripts/gcp.sh ratio data100 2n 4         # rapport PPR/PR (ne dépend pas de la taille du cluster)
-bash scripts/gcp.sh delete                     # TOUJOURS, dès que les jobs sont finis
+bash scripts/gcp.sh ratio data100 2n 4         # rapport PPR/PR, une seule fois (il relit les rangs déjà calculés)
+bash scripts/gcp.sh delete                     # toujours, dès que les calculs sont finis
 bash scripts/gcp.sh fetch data100              # récupère results/ et trace les graphiques
 ```
 
-Les calculs eux-mêmes se lancent aussi à la main (`spark-submit pyspark_df/pagerank_core.py --mode pr|ppr ...`).
+Les calculs peuvent aussi se lancer à la main : `spark-submit pyspark_df/pagerank_core.py --mode pr|ppr ...`.
 
-##  Résultats des performances
+## Résultats
 
 Graphe complet : **163 380 007 liens**, N = **13 685 337** pages (sources et cibles de liens).
 
@@ -239,12 +265,13 @@ Graphe complet : **163 380 007 liens**, N = **13 685 337** pages (sources et cib
 | 19 | Russia | 3,798e-04 |
 | 20 | England | 3,797e-04 |
 
-**Commentaire.** L'entité au centre de Wikipedia est **United States**, avec un PR 2,2 fois plus grand que celui
-du deuxième (World War II). Le reste du classement est fait de pays, de grandes villes (New York, Londres) et
-d'un événement historique majeur. Quelques entrées s'expliquent par la structure des articles plutôt que par
-l'importance du sujet (hypothèses, non vérifiées page par page) : *The New York Times* est cité comme source dans
-d'innombrables références, *Race and ethnicity in the United States Census* est lié depuis les sections
-démographiques des articles de villes américaines, et *Animal* depuis les milliers d'articles d'espèces.
+**Commentaire.** United States arrive nettement en tête, avec un rang 2,2 fois plus élevé que celui de World War II,
+deuxième. On trouve ensuite surtout des pays et de grandes villes, ce qui n'est pas surprenant : ce sont des pages vers
+lesquelles renvoient énormément d'articles, qu'il s'agisse de biographies, de lieux ou d'événements. Certaines entrées
+doivent plutôt leur place à la façon dont les articles sont rédigés qu'à l'importance de leur sujet. The New York Times
+est très souvent cité dans les références, la page sur le recensement américain est probablement liée depuis la
+section démographique de chaque article de ville des États-Unis, et Animal depuis les milliers d'articles sur des
+espèces. Ce sont des hypothèses, que nous n'avons pas vérifiées page par page.
 
 ### 2. Top 20 du PPR depuis Nantes et top 20 du rapport PPR/PR
 
@@ -273,22 +300,33 @@ démographiques des articles de villes américaines, et *Animal* depuis les mill
 | 19 | French Revolution | 6,378e-04 | 8,152e-05 | 7,8 |
 | 20 | Spain | 5,994e-04 | 3,048e-04 | 2,0 |
 
-**Commentaire.** Nantes concentre 15,2 % de la masse : 0,15 vient de la téléportation (1 − d), le reste de ses
-liens entrants et de la masse des pages sans lien sortant, qui revient aussi sur Nantes. Viennent ensuite les
-entités administratives et géographiques autour de Nantes (départements, Loire-Atlantique, Loire, Bretagne, Pays
-de la Loire, Nantes Métropole). Mais le PPR brut est aussi tiré par la centralité globale : World War II, United
-States, Germany, United Kingdom, Italy ont un rapport PPR/PR proche de 1, ils sont là parce qu'ils sont centraux
-partout, pas parce qu'ils sont proches de Nantes. D'où le rapport PPR/PR.
+**Commentaire.** Nantes garde à elle seule 15,2 % de la masse. C'est attendu : à chaque itération, 15 % de la masse
+(la part 1 - d) revient à Nantes par téléportation, auxquels s'ajoutent ses liens entrants et la masse des pages sans
+lien sortant, elle aussi renvoyée vers Nantes. Viennent ensuite les entités administratives et géographiques qui
+entourent la ville : départements et communes de France, Loire-Atlantique, la Loire, la Bretagne, les Pays de la Loire,
+Nantes Métropole. Mais on retrouve aussi dans ce classement World War II, United States, Germany ou United Kingdom.
+Leur rapport PPR/PR est proche de 1 : ils ne sont pas particulièrement proches de Nantes, ils sont simplement centraux
+partout. Le PPR seul mélange donc la proximité avec Nantes et la centralité générale, ce qui justifie de regarder le
+rapport PPR/PR.
 
-**Choix du seuil : balayage mesuré** (N = 13 685 337)
+**Choix du seuil**
 
-| facteur f | seuil f/N | pages gardées | part de la masse PPR |
+Pour ce classement, il faut écarter les pages presque jamais atteintes depuis Nantes, dont le rapport n'a pas de sens.
+Nous gardons les pages dont le PPR dépasse **f/N**. La valeur **1/N** sert de repère, car c'est le rang d'une page
+moyenne (les rangs somment à 1 sur N pages) : demander **PPR ≥ f/N** revient à garder les pages que l'on visite au
+moins f fois plus qu'une page moyenne en partant de Nantes. Le tableau suivant montre l'effet du facteur f
+(N = 13 685 337) :
+
+| Facteur f | Seuil f/N | Pages gardées | Part de la masse PPR |
 |---|---|---|---|
 | 0,1 | 7,31e-09 | 3 039 348 | 99,2 % |
 | 1 | 7,31e-08 | 876 341 | 93,7 % |
 | **10** | **7,31e-07** | **137 653** | **78,2 %** |
 | 100 | 7,31e-06 | 12 501 | 53,9 % |
 | 1000 | 7,31e-05 | 846 | 35,2 % |
+
+Nous avons retenu **f = 10**, qui garde un peu plus de **1 %** des pages et près de **80 %** de la masse. Voici le
+classement obtenu :
 
 **Top 20 PPR/PR** (PPR ≥ 10/N)
 
@@ -315,18 +353,22 @@ partout, pas parce qu'ils sont proches de Nantes. D'où le rapport PPR/PR.
 | 19 | École de design Nantes Atlantique | 2,319e-04 | 4,417e-08 | 5 251 |
 | 20 | Piriac-sur-Mer | 2,265e-04 | 4,322e-08 | 5 242 |
 
-**Commentaire.** Les pages mondiales ont disparu : il ne reste que des pages propres à Nantes (Château des Ducs
-de Bretagne, Passage Pommeraye, Tour Bretagne, la maire Johanna Rolland, la fouace, l'île de Nantes, Piriac-sur-Mer).
-Mais ce classement mesure surtout **quelles pages n'ont que Nantes comme source**. Une page dont l'unique lien
-entrant vient de Nantes reçoit `PPR = d·PPR(Nantes)/deg(Nantes)`. Avec PPR = 2,211e-4 on retrouve
-deg(Nantes) ≈ 585, et son PR vaut alors `(1−d)/N + d·PR(Nantes)/585 ≈ 1,096e-8 + 1,572e-8 = 2,668e-8`,
-contre **2,672e-8** mesuré. C'est pourquoi tant de pages ont un PPR ≈ 2,21e-4 et sont ex æquo (l'ordre des ex
-æquo est fixé par un tri secondaire sur le PPR). Des titres comme *Ile de Nantes* (sans accent, à côté de
-*Île de Nantes*) ou *Brittany (region)* sont probablement des liens peu utilisés ailleurs.
+**Commentaire.** Les grandes pages mondiales ont disparu et il ne reste que des pages nantaises : le château des ducs
+de Bretagne, le passage Pommeraye, la tour Bretagne, la maire Johanna Rolland, la fouace, l'île de Nantes,
+Piriac-sur-Mer. Le résultat paraît donc bon, mais en regardant les valeurs de plus près, on s'aperçoit que beaucoup
+de pages ont exactement le même PPR, autour de 2,21e-4, et sont à égalité.
 
-Le seuil sur le PPR ne filtre pas ces pages : leur PPR est très au-dessus de 10/N, c'est leur **PR** qui est
-minuscule, à peine au-dessus du minimum `(1−d)/N`. Le plancher `PR ≥ 1/N` (`ratio.py --pr-floor 1`) les écarte et
-garde les pages à la fois propres à Nantes et reliées au reste de Wikipedia.
+L'explication est simple. Une page dont le seul lien entrant vient de Nantes reçoit, à chaque itération, la part
+d × PPR(Nantes) / deg(Nantes) du PPR de Nantes. Avec un PPR de 2,211e-4, on en déduit que Nantes a environ 585 liens
+sortants. Le PR d'une telle page vaut alors (1 - d)/N + d × PR(Nantes)/585, soit 1,096e-8 + 1,572e-8 = 2,668e-8, alors
+que nous mesurons 2,672e-8. Les premières pages du classement sont donc, à peu de chose près, des pages qui n'ont que
+Nantes comme source. Certains titres le confirment : « Ile de Nantes » sans accent existe à côté de « Île de Nantes »,
+ce qui ressemble à une variante d'orthographe que seul l'article sur Nantes utilise.
+
+Le seuil sur le PPR ne peut pas écarter ces pages, car leur PPR est élevé ; c'est leur PR, presque au minimum possible,
+qui fait exploser le rapport. Un plancher sur le PR (par exemple PR ≥ 1/N) les retirerait et donnerait un classement de
+pages à la fois liées à Nantes et reliées au reste de Wikipédia. Le script le permet (`ratio.py --pr-floor 1`), mais
+**ce classement corrigé n'a pas été calculé sur le graphe complet**.
 
 ### 3. Temps d'exécution (3 mesures par configuration, graphe complet)
 
@@ -339,73 +381,86 @@ garde les pages à la fois propres à Nantes et reliées au reste de Wikipedia.
 | 4 | PPR | 25,61 ; 23,69 ; 23,95 | 24,42 ± 1,04 | 4,3 % | 113,5 ± 1,1 | 2,04× | 102 % |
 | 6 | PPR | 17,18 ; 16,40 ; 17,29 | 16,96 ± 0,49 | 2,9 % | 96,5 ± 5,5 | 2,94× | 98 % |
 
-Accélération et efficacité par rapport à 2 workers (idéal : 2× à 4 workers, 3× à 6 workers).
-Temps total d'un calcul ≈ préparation + 20 × temps par itération (≈ 19 min à 2 workers, ≈ 7 min à 6 workers).
+L'accélération est calculée par rapport à 2 workers ; l'idéal serait 2× avec 4 workers et 3× avec 6 workers.
+L'efficacité est le rapport entre l'accélération obtenue et cette valeur idéale.
 
-Conversion du `.gz` vers parquet (une seule tâche de lecture, faite une fois, hors mesures) : **1 828 s** pour la
-lecture et l'écriture des liens, puis **1 479 s** pour les titres, soit environ 55 min.
+La conversion du `.gz` en parquet (une seule tâche de lecture, faite une fois, hors mesures) a pris **1 828 s** pour la
+lecture et l'écriture des liens, puis **1 479 s** pour les titres, soit environ 55 minutes.
 
 **Commentaires.**
-- **Variance** : sur le temps par itération, le CV reste entre 0,9 % et 6,9 %, sous le seuil de 10 %. Deux CV
-  dépassent 10 %, sur la **préparation** du PageRank à 4 et 6 workers (10,7 % et 12,3 %). Avec 3 mesures
-  l'écart-type est lui-même imprécis ; la préparation inclut la lecture depuis Cloud Storage, plus variable
-  que le calcul (cause probable, non mesurée).
-- **Passage à l'échelle** : l'accélération est proche de l'idéal (93 à 98 % d'efficacité à 6 workers). Le
-  102 % du PPR à 4 workers est dans le bruit (écart-type ≈ 4 % de la moyenne).
-- **Comparaison avec 10 %** : sur l'échantillon, l'efficacité à 6 workers n'était que de 83 à 85 %, et une
-  itération ne prenait que 10,8 s pour 10× moins de liens (soit 4,5× moins de temps, pas 10×). Sur un petit
-  graphe, les coûts fixes par itération (ordonnancement des tâches, checkpoint, calcul de la masse) pèsent plus ;
-  sur le graphe complet le calcul domine et se répartit mieux.
-- **Préparation** : elle accélère moins que les itérations (1,9× à 6 workers contre 2,8×) : une partie est fixe
-  (démarrage, lecture des métadonnées parquet, matérialisation du cache).
-- **PR et PPR** ont des temps identiques au bruit près (48,6 s contre 49,8 s à 2 workers), comme attendu : seule la
-  valeur du vecteur v change, pas le volume de données échangé.
+
+Les mesures sont stables : sur le temps par itération, le coefficient de variation reste entre 0,9 % et 6,9 %. Seule la
+préparation du PageRank à 4 et 6 workers dépasse 10 % (10,7 % et 12,3 %). La préparation lit les données depuis Cloud
+Storage, ce qui varie davantage d'une exécution à l'autre que le calcul lui-même ; c'est l'explication la plus
+probable, mais nous ne l'avons pas vérifiée. Il faut aussi garder en tête qu'un écart-type calculé sur trois valeurs
+reste approximatif.
+
+Le gain obtenu en ajoutant des machines est très proche de l'idéal : l'efficacité ne descend jamais sous 93 %. Les
+102 % du PPR à 4 workers ne veulent pas dire que l'on fait mieux que l'idéal ; l'écart reste dans le bruit des mesures.
+Sur l'échantillon de 10 %, l'efficacité à 6 workers n'était que de 83 à 85 %. Sur un petit graphe, chaque itération a
+des coûts fixes (lancement des tâches, checkpoint, calcul de la masse D) qui pèsent lourd face à un calcul court ; sur
+le graphe complet, le calcul domine et se répartit mieux. On le voit aussi au fait qu'avec dix fois plus de liens, une
+itération ne prend que 4,5 fois plus de temps (48,6 s contre 10,8 s).
+
+La préparation accélère moins que les itérations (1,9× à 6 workers contre 2,8×), car une partie de son temps ne dépend
+pas du nombre de machines (démarrage, lecture des métadonnées du parquet, mise en cache).
+
+Comme le laissait prévoir le cours, PageRank et PPR prennent le même temps, aux variations de mesure près (48,6 s et
+49,8 s par itération avec 2 workers). Les deux calculs manipulent exactement les mêmes données ; seule change la valeur
+du vecteur de téléportation.
 
 ### 4. Graphiques de performance
 
 ![temps par itération](graph1_execution_time.png)
 
-**Graphe 1 : temps par itération.** Les deux courbes descendent presque exactement sur la courbe idéale (temps
-divisé par le nombre de workers) : 48,6 s → 25,2 s → 17,4 s pour le PageRank. Les barres d'erreur (écart-type
-sur 3 mesures) sont petites devant les écarts entre configurations : la baisse est réelle, pas du bruit. PR et
-PPR se superposent : changer le vecteur de téléportation ne change pas le coût d'une itération.
+**Graphe 1 : temps par itération.** Le temps par itération suit de près la courbe idéale, où il serait divisé par le
+nombre de workers : pour le PageRank, on passe de 48,6 s à 25,2 s puis 17,4 s. Les barres d'erreur sont petites devant
+les écarts entre configurations, la baisse ne vient donc pas du hasard des mesures. Les courbes du PR et du PPR sont
+presque confondues.
 
 ![accélération](graph2_speedup.png)
 
-**Graphe 2 : accélération par rapport à 2 workers.** Avec 2 fois plus de workers, on va 1,9× (PR) à 2,0× (PPR)
-plus vite ; avec 3 fois plus, 2,8× à 2,9×. Les points restent très proches de la diagonale idéale. Le petit
-décrochage à 6 workers s'explique plausiblement par les coûts fixes de chaque itération (ordonnancement des
-tâches, checkpoint, calcul de la masse D), qui ne diminuent pas avec le nombre de nœuds : hypothèse, non profilée.
+**Graphe 2 : accélération par rapport à 2 workers.** En doublant le nombre de workers, on va 1,9 fois (PR) à 2 fois
+(PPR) plus vite ; en le triplant, 2,8 à 2,9 fois plus vite. Les points restent collés à la droite idéale. Le léger écart
+à 6 workers s'explique sans doute par les coûts fixes de chaque itération, qui ne diminuent pas quand on ajoute des
+machines ; nous ne l'avons pas mesuré en détail.
 
-![passage à l'échelle](graph3_scaling.png)
+![efficacité](graph3_scaling.png)
 
-**Graphe 3 : efficacité** (accélération obtenue / accélération idéale). Elle reste au-dessus de **93 %** dans toutes
-les configurations : chaque worker ajouté est presque entièrement utilisé. Le point du PPR à 4 workers au-dessus
-de 100 % est dans le bruit de mesure (écart-type ≈ 4 % de la moyenne), pas une accélération « super-linéaire ».
+**Graphe 3 : efficacité.** L'efficacité reste au-dessus de 93 % dans toutes les configurations : chaque worker ajouté
+est presque entièrement utilisé. Le point du PPR au-dessus de 100 % à 4 workers vient des variations de mesure.
 
 ![préparation](graph4_preparation_time.png)
 
-**Graphe 4 : préparation** (lecture du parquet, construction des listes de liens, mise en cache, rangs initiaux).
-Elle passe de 178 s à 94 s (PR), soit 1,9× seulement avec 3 fois plus de workers : elle accélère moins bien que
-les itérations, car une partie est fixe (démarrage, lecture des métadonnées, matérialisation du cache). C'est
-aussi là que la variance est la plus forte (CV de 10,7 % et 12,3 % pour le PR à 4 et 6 workers), probablement à
-cause de la lecture depuis Cloud Storage.
+**Graphe 4 : préparation** (lecture du parquet, construction des listes de liens, mise en cache, rangs initiaux). La
+préparation passe de 178 s à 94 s pour le PageRank, soit seulement 1,9 fois plus vite avec trois fois plus de workers.
+Elle profite moins de l'ajout de machines que les itérations, parce qu'une partie de son temps ne dépend pas de leur
+nombre. C'est aussi la mesure la plus dispersée.
 
 ![temps total](graph5_total_time.png)
 
-**Graphe 5 : temps total d'un calcul** (préparation + 20 itérations, calculé à partir des moyennes). Un PageRank
-complet sur Wikipédia passe de **19,1 min** (2 workers) à **10,3 min** (4) puis **7,4 min** (6), soit 2,6× plus vite ;
-PPR : 19,7 → 10,0 → 7,3 min (2,7×). Le total accélère un peu moins que les itérations seules, car la part de la
-préparation (partie claire des barres) augmente quand le cluster grossit : de 15 % à 2 workers à 21 % à 6 workers.
+**Graphe 5 : temps total d'un calcul** (préparation + 20 itérations). Un PageRank complet sur Wikipédia prend environ
+19 minutes avec 2 workers, 10 minutes avec 4 et 7,4 minutes avec 6, soit 2,6 fois moins (2,7 pour le PPR). Ces totaux
+sont calculés à partir des moyennes, et non mesurés de bout en bout. Le gain total est un peu plus faible que sur les
+itérations seules, car la préparation, qui accélère moins, représente une part croissante du temps : 15 % avec
+2 workers, 21 % avec 6.
 
-### 5. Plan d'exécution d'une itération et lignée
+### 5. Plan d'exécution d'une itération (`explain`)
 
-Plan physique d'une itération mesuré **sur le cluster** (96 partitions, AQE désactivé), identique aux itérations
-0, 1 et 19. Les plans de chaque run sont dans `results/<label>/<mode>_<label>_r<k>_plan.txt.d/`.
+**Comment le plan est obtenu.** À chaque itération contrôlée (itérations 0, 1 et la dernière), le programme appelle
+`explain()` sur le DataFrame de l'itération, juste avant de l'exécuter. `explain()` affiche le **plan physique** :
+les opérateurs que Spark va réellement lancer (jointure, agrégations, échanges entre machines). Comme l'AQE est
+désactivée, Spark ne modifie pas ce plan pendant l'exécution : **le plan affiché est celui qui est exécuté**. La
+construction de la table des liens, faite une seule fois puis mise en cache, est repliée dans le texte pour ne montrer
+que ce qui s'exécute à chaque itération. Les plans de toutes les exécutions sont conservés dans
+`results/<label>/<mode>_<label>_r<k>_plan.txt.d/`.
+
+Voici le plan physique d'une itération enregistré sur le cluster (96 partitions, AQE désactivée). Il est identique aux
+itérations 0, 1 et 19.
 
 ```
 *(6) HashAggregate(keys=[id], functions=[sum(c), max(dang)])
-+- Exchange hashpartitioning(id, 96), ENSURE_REQUIREMENTS            <-- le SEUL Exchange
++- Exchange hashpartitioning(id, 96), ENSURE_REQUIREMENTS            <-- le SEUL Exchange (shuffle)
    +- *(5) HashAggregate(keys=[id], functions=[partial_sum(c), partial_max(dang)])
       +- Union
          :- *(3) Project [id, (rank / cast(deg as double)) AS c, 0 AS dang]
@@ -413,50 +468,77 @@ Plan physique d'une itération mesuré **sur le cluster** (96 partitions, AQE d�
          :     +- *(3) Project [deg, dsts, rank]
          :        +- *(3) ShuffledHashJoin [src], [id], Inner, BuildRight   <-- jointure SANS Exchange
          :           :- *(1) Filter (isnotnull(src) AND (size(dsts) > 0))
-         :           :  +- InMemoryTableScan [src, deg, dsts]               (liens persistés, partitionnés par src)
+         :           :  +- InMemoryTableScan [src, deg, dsts]               (liens en cache, partitionnés par src)
          :           +- *(2) Project [id, rank]
          :              +- *(2) Filter isnotnull(id)
-         :                 +- *(2) Scan ExistingRDD[id, rank, dang]          (rangs checkpointés, partitionnés par id)
+         :                 +- *(2) Scan ExistingRDD[id, rank, dang]          (rangs du checkpoint, partitionnés par id)
          +- *(4) Project [id, 0.0 AS c, dang]
             +- *(4) Scan ExistingRDD[id, rank, dang]
 ```
 
-- **Pas de shuffle sur la jointure** : les liens (`groupBy(src)`, persistés) et les rangs (sortie du `groupBy(id)`
-  précédent) sont tous deux en `HashPartitioning(clé, 96)`. Le seul Exchange est le regroupement des
-  contributions par page de destination.
-- **Lignée** : `localCheckpoint(eager=True)` à chaque itération remplace le plan par `Scan ExistingRDD` : le plan
-  ne s'allonge pas (il est le même à l'itération 19 qu'à l'itération 1) et le partitionnement est conservé
-  (96 partitions après chaque checkpoint, vérifié dans chaque run).
-- **Vérifié sur les 18 runs du graphe complet** (`results/<label>/*.json.d`) : 20 itérations, **1 Exchange** à
-  chaque itération contrôlée, **96 partitions** après checkpoint, et somme des rangs égale à 1 à **4,2·10⁻¹²** près
-  (PR) et **10⁻¹⁴** près (PPR).
+**Lecture du plan, de bas en haut.**
+
+1. `InMemoryTableScan [src, deg, dsts]` : lecture de la table des liens **depuis le cache**. Elle n'est pas
+   recalculée à chaque itération et reste partitionnée par `src` en 96 partitions.
+2. `Scan ExistingRDD[id, rank, dang]` : lecture des rangs **issus du checkpoint** de l'itération précédente,
+   partitionnés par `id` en 96 partitions. Grâce au checkpoint, le plan ne contient pas l'historique des itérations
+   précédentes et garde la même taille de la première à la dernière itération.
+3. `ShuffledHashJoin [src], [id]` : la jointure des liens avec les rangs. Malgré son nom, **aucun `Exchange` n'apparaît
+   sous elle** : Spark a constaté que les deux côtés étaient déjà répartis par la même fonction de hachage en 96
+   partitions, et joint chaque partition des liens avec la partition correspondante des rangs, sans transfert réseau.
+   C'est la preuve que le co-partitionnement fonctionne.
+4. `Generate explode(dsts)` puis `Project [... rank / deg AS c ...]` : chaque page envoie sa contribution `rank/deg`
+   à chacune de ses pages cibles.
+5. `Union` avec `Project [id, 0.0 AS c, dang]` : ajout d'une contribution nulle pour chaque page, afin que les pages
+   sans lien entrant restent dans le résultat.
+6. `HashAggregate(partial_sum)` : une première somme **locale** dans chaque partition, qui réduit le volume avant
+   l'échange.
+7. `Exchange hashpartitioning(id, 96)` : **le seul shuffle** de l'itération. Les contributions sont redistribuées
+   selon la page de destination, ce qui est inévitable puisqu'une page reçoit des contributions de partout. Il produit
+   des données partitionnées par `id` en 96 partitions, exactement ce qu'attend la jointure de l'itération suivante.
+8. `HashAggregate(sum)` : somme finale des contributions de chaque page, qui donne son nouveau rang.
+
+Nous avons vérifié ces propriétés sur les **18 exécutions** du graphe complet : chacune a bien fait 20 itérations, avec
+un seul `Exchange` à chaque itération contrôlée et 96 partitions après chaque checkpoint. La somme des rangs est restée
+égale à 1 à 4,2e-12 près pour le PageRank et à 1e-14 près pour le PPR.
 
 ### Difficultés rencontrées
 
-- **Téléchargement** du `.gz` (2,2 Go) interrompu plusieurs fois : téléchargement reprenable (`curl -C -`).
-- **Droits IAM** : le compte de service Compute par défaut doit avoir le rôle Dataproc Worker.
-- **Échec en fin de job sur le graphe complet** : après les 20 itérations, l'étape du top 20 (jointure avec toute
-  la table des titres) a fait tuer les exécuteurs (`Exit code 143`). Comme `localCheckpoint` n'est pas tolérant
-  aux pannes, tout le job échouait. Correction : les mesures sont écrites **avant** cette étape, et les titres ne
-  sont cherchés que pour les 20 ids retenus.
+- **Téléchargement** : le téléchargement du `.gz` (2,2 Go) s'interrompait plusieurs fois. Nous l'avons repris avec un
+  téléchargement reprenable (`curl -C -`).
+- **Droits IAM** : la création du cluster échouait tant que le compte de service Compute par défaut n'avait pas le rôle
+  Dataproc Worker.
+- **Échec en fin de calcul sur le graphe complet** : après les 20 itérations, l'étape qui récupère le top 20 avec les
+  titres (jointure avec toute la table des titres) faisait tuer les exécuteurs (`Exit code 143`). Comme
+  `localCheckpoint` n'est pas tolérant aux pannes, tout le calcul échouait et 25 minutes d'itérations étaient perdues.
+  Nous avons modifié le programme pour qu'il enregistre les mesures **avant** cette étape, et pour qu'il ne cherche les
+  titres que pour les 20 pages retenues.
 
+## Conclusion
 
+Nous avons implémenté le PageRank et le PageRank personnalisé avec l'API DataFrame de PySpark et les avons fait tourner
+sur le graphe complet de Wikipédia en anglais. Le centre de Wikipédia, au sens du PageRank, est la page United States.
+Vu depuis Nantes, le classement fait d'abord apparaître les pages administratives et géographiques qui entourent la
+ville, puis, une fois la centralité générale retirée par le rapport PPR/PR, des pages proprement nantaises.
 
-##  Limites
+Sur le plan des performances, passer de 2 à 6 workers divise le temps d'une itération par 2,8 pour le PageRank et par
+2,9 pour le PPR, avec une efficacité qui reste au-dessus de 93 %. Les deux calculs coûtent le même temps, comme attendu.
+Le plan physique montre que le co-partitionnement des liens et des rangs en 96 partitions supprime le shuffle de la
+jointure, et que le checkpoint empêche le plan de grossir d'une itération à l'autre. Les mesures répétées sont restées
+stables, avec moins de 10 % de variation sur le temps par itération.
 
-- **Seuil PPR/PR** : le top 20 publié utilise PPR ≥ 10/N sans plancher sur le PR ; il est dominé par des pages
-  n'ayant que Nantes comme source (analyse en Résultats 2). Le classement avec plancher PR ≥ 1/N
-  (`ratio.py --pr-floor 1`) n'a pas été calculé sur le graphe complet.
-- **3 mesures par configuration** : l'écart-type sur 3 valeurs est lui-même imprécis ; les CV donnent un ordre
-  de grandeur de la variabilité, pas une garantie.
-- **Causes du passage à l'échelle** : les explications (coûts fixes par itération, lecture depuis Cloud Storage)
-  sont des hypothèses ; nous n'avons pas profilé les stages.
-- **AQE** : comportement observé seulement en local sur un graphe jouet.
-- **`localCheckpoint`** n'est pas tolérant aux pannes : la perte d'un exécuteur fait échouer tout le job (vécu
-  sur le graphe complet, voir Difficultés).
-- **Bonus 2008** non réalisé.
+## Limites
 
-## 📚 Références
+- Le classement PPR/PR présenté n'utilise pas de plancher sur le PR : il est dominé par des pages qui n'ont que Nantes
+  comme source, et le classement corrigé n'a pas été calculé sur le graphe complet.
+- Trois mesures par configuration : les écarts-types donnent un ordre de grandeur plutôt qu'une valeur précise.
+- Les explications des écarts à l'accélération idéale et de la dispersion de la préparation sont des hypothèses, faute
+  d'avoir analysé le détail des étapes.
+- `localCheckpoint` n'est pas tolérant aux pannes.
+- L'effet de l'AQE n'a été observé qu'en local, sur un graphe jouet.
+- La comparaison avec l'instantané de 2008 (bonus) n'a pas été réalisée.
 
-Brin & Page 1998 · Page, Brin, Motwani, Winograd 1999 · Haveliwala 2002 · Gleich 2015 · Zaharia et al. 2012 (NSDI) ·
-Armbrust et al. 2015 (Spark SQL) · Consonni, Laniado, Montresor 2019 (WikiLinkGraphs).
+## Références
+
+Brin et Page (1998) ; Page, Brin, Motwani et Winograd (1999) ; Haveliwala (2002) ; Gleich (2015) ; Zaharia et al. (2012) ;
+Armbrust et al. (2015) ; Consonni, Laniado et Montresor, WikiLinkGraphs (2019).
