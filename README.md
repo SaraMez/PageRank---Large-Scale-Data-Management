@@ -10,7 +10,7 @@
 > Sur le graphe complet (163 M de liens), le temps par itération passe de **48,6 s** (2 workers) à **17,4 s**
 > (6 workers) : accélération **2,8×** pour un idéal de 3×. PR et PPR ont des temps identiques au bruit près.
 
-##  Objectif du projet
+## 🎯 Objectif du projet
 
 Deux calculs sur le graphe des liens de Wikipedia, en **PySpark DataFrame** (ni RDD, ni GraphFrames) :
 
@@ -19,7 +19,7 @@ Deux calculs sur le graphe des liens de Wikipedia, en **PySpark DataFrame** (ni 
 
 Puis une expérience : si le cluster grossit (2, 4, 6 workers, mêmes machines), le calcul va-t-il plus vite, et de combien ?
 
-## Structure du dépôt
+## 📋 Structure du dépôt
 
 | Élément | Rôle |
 |---|---|
@@ -31,7 +31,7 @@ Puis une expérience : si le cluster grossit (2, 4, 6 workers, mêmes machines),
 | `tests/test_small.py` | validation sur petit graphe contre numpy et `networkx.pagerank` |
 | `results/` | JSON de mesures et plans d'exécution de chaque run (sans les parquet) |
 
-## Méthodologie
+## 🔬 Méthodologie
 
 ### Algorithme
 
@@ -156,7 +156,7 @@ pages et 78,2 % de la masse. Nous avons retenu **f = 10** (pages nettement plus 
 Le seuil sur le PPR ne suffit pas : le rapport explose pour les pages au **PR minuscule** (presque aucun lien
 entrant), voir l'analyse en Résultats 2. `ratio.py --pr-floor 1` ajoute un plancher `PR(p) ≥ 1/N` pour les écarter.
 
-## Validation sur petit graphe (mesurée)
+## ✅ Validation sur petit graphe (mesurée)
 
 Graphe jouet : 2 939 pages, 12 311 liens, 396 pages sans lien sortant, auto-liens, ids jusqu'à 6·10⁷, titres avec
 guillemets et antislash. Spark 4.3.0 en mode local, P = 8, AQE désactivé.
@@ -188,7 +188,7 @@ HashAggregate(keys=[id], functions=[sum(c), max(dang)])
          +- Project [id, 0.0 AS c, dang] <- Scan ExistingRDD
 ```
 
-##  Exécution
+## 🚀 Exécution
 
 Toutes les commandes Google Cloud sont dans **un seul script**, `scripts/gcp.sh`, avec une sous-commande par étape
 (la configuration commune est en tête du fichier : région, machine `n2-standard-4`, 96 partitions, 3 répétitions).
@@ -367,15 +367,39 @@ lecture et l'écriture des liens, puis **1 479 s** pour les titres, soit environ
 ### 4. Graphiques de performance
 
 ![temps par itération](graph1_execution_time.png)
+
+**Graphe 1 : temps par itération.** Les deux courbes descendent presque exactement sur la courbe idéale (temps
+divisé par le nombre de workers) : 48,6 s → 25,2 s → 17,4 s pour le PageRank. Les barres d'erreur (écart-type
+sur 3 mesures) sont petites devant les écarts entre configurations : la baisse est réelle, pas du bruit. PR et
+PPR se superposent : changer le vecteur de téléportation ne change pas le coût d'une itération.
+
 ![accélération](graph2_speedup.png)
+
+**Graphe 2 : accélération par rapport à 2 workers.** Avec 2 fois plus de workers, on va 1,9× (PR) à 2,0× (PPR)
+plus vite ; avec 3 fois plus, 2,8× à 2,9×. Les points restent très proches de la diagonale idéale. Le petit
+décrochage à 6 workers s'explique plausiblement par les coûts fixes de chaque itération (ordonnancement des
+tâches, checkpoint, calcul de la masse D), qui ne diminuent pas avec le nombre de nœuds : hypothèse, non profilée.
+
 ![passage à l'échelle](graph3_scaling.png)
+
+**Graphe 3 : efficacité** (accélération obtenue / accélération idéale). Elle reste au-dessus de **93 %** dans toutes
+les configurations : chaque worker ajouté est presque entièrement utilisé. Le point du PPR à 4 workers au-dessus
+de 100 % est dans le bruit de mesure (écart-type ≈ 4 % de la moyenne), pas une accélération « super-linéaire ».
+
 ![préparation](graph4_preparation_time.png)
+
+**Graphe 4 : préparation** (lecture du parquet, construction des listes de liens, mise en cache, rangs initiaux).
+Elle passe de 178 s à 94 s (PR), soit 1,9× seulement avec 3 fois plus de workers : elle accélère moins bien que
+les itérations, car une partie est fixe (démarrage, lecture des métadonnées, matérialisation du cache). C'est
+aussi là que la variance est la plus forte (CV de 10,7 % et 12,3 % pour le PR à 4 et 6 workers), probablement à
+cause de la lecture depuis Cloud Storage.
+
 ![temps total](graph5_total_time.png)
 
-Le temps par itération suit de près la courbe idéale 1/n ; l'efficacité reste au-dessus de 93 %.
-Temps total d'un calcul complet (préparation + 20 itérations, en minutes) : PageRank **19,1 → 10,3 → 7,4**,
-PPR **19,7 → 10,0 → 7,3** pour 2, 4 et 6 workers. Le total accélère un peu moins que les itérations seules
-(2,6× à 2,7× au lieu de 2,8× à 2,9× à 6 workers), car la préparation, qui accélère moins, y pèse davantage.
+**Graphe 5 : temps total d'un calcul** (préparation + 20 itérations, calculé à partir des moyennes). Un PageRank
+complet sur Wikipédia passe de **19,1 min** (2 workers) à **10,3 min** (4) puis **7,4 min** (6), soit 2,6× plus vite ;
+PPR : 19,7 → 10,0 → 7,3 min (2,7×). Le total accélère un peu moins que les itérations seules, car la part de la
+préparation (partie claire des barres) augmente quand le cluster grossit : de 15 % à 2 workers à 21 % à 6 workers.
 
 ### 5. Plan d'exécution d'une itération et lignée
 
@@ -419,8 +443,11 @@ Plan physique d'une itération mesuré **sur le cluster** (96 partitions, AQE d�
   aux pannes, tout le job échouait. Correction : les mesures sont écrites **avant** cette étape, et les titres ne
   sont cherchés que pour les 20 ids retenus.
 
+### 6. Bonus : 2008
 
-## Limites
+Non réalisé.
+
+## ⚠️ Limites
 
 - **Seuil PPR/PR** : le top 20 publié utilise PPR ≥ 10/N sans plancher sur le PR ; il est dominé par des pages
   n'ayant que Nantes comme source (analyse en Résultats 2). Le classement avec plancher PR ≥ 1/N
@@ -434,7 +461,7 @@ Plan physique d'une itération mesuré **sur le cluster** (96 partitions, AQE d�
   sur le graphe complet, voir Difficultés).
 - **Bonus 2008** non réalisé.
 
-##  Références
+## 📚 Références
 
 Brin & Page 1998 · Page, Brin, Motwani, Winograd 1999 · Haveliwala 2002 · Gleich 2015 · Zaharia et al. 2012 (NSDI) ·
 Armbrust et al. 2015 (Spark SQL) · Consonni, Laniado, Montresor 2019 (WikiLinkGraphs).
