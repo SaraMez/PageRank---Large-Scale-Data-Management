@@ -1,0 +1,151 @@
+{
+  "label": "6n",
+  "run": 1,
+  "mode": "pr",
+  "target_id": null,
+  "iterations": 20,
+  "damping": 0.85,
+  "partitions": 96,
+  "aqe": "off",
+  "default_parallelism": 24,
+  "n_pages": 13685337,
+  "n_sources": 13668917,
+  "n_edges": 163380007,
+  "prep_seconds": 107.63,
+  "iter_seconds": [
+    18.31,
+    21.63,
+    20.72,
+    20.92,
+    20.46,
+    20.64,
+    20.1,
+    20.36,
+    20.78,
+    20.38,
+    20.66,
+    20.22,
+    21.05,
+    15.21,
+    13.66,
+    15.01,
+    16.51,
+    17.12,
+    15.1,
+    15.53
+  ],
+  "iter_mean_seconds": 18.72,
+  "iter_median_seconds": 20.29,
+  "mass_check_seconds_mean": 0.39,
+  "sum_of_ranks_min": 0.9999999999957895,
+  "sum_of_ranks_max": 1.0000000000042473,
+  "max_abs_deviation_from_1": 4.247269203005999e-12,
+  "rank_partitions_after_checkpoint": 96,
+  "exchanges_per_iteration": {
+    "0": 1,
+    "1": 1,
+    "19": 1
+  },
+  "top": [
+    {
+      "id": 3434750,
+      "title": "United States",
+      "rank": 0.0014148832949318344
+    },
+    {
+      "id": 32927,
+      "title": "World War II",
+      "rank": 0.000655100887724581
+    },
+    {
+      "id": 31717,
+      "title": "United Kingdom",
+      "rank": 0.0006187817176481848
+    },
+    {
+      "id": 11867,
+      "title": "Germany",
+      "rank": 0.0005575216863403274
+    },
+    {
+      "id": 30680,
+      "title": "The New York Times",
+      "rank": 0.0005273064379573397
+    },
+    {
+      "id": 10568,
+      "title": "Association football",
+      "rank": 0.0005261077848818751
+    },
+    {
+      "id": 68253,
+      "title": "List of sovereign states",
+      "rank": 0.000523866510595439
+    },
+    {
+      "id": 273285,
+      "title": "Race and ethnicity in the United States Census",
+      "rank": 0.0005001766668508521
+    },
+    {
+      "id": 14533,
+      "title": "India",
+      "rank": 0.0004917292979757145
+    },
+    {
+      "id": 5042916,
+      "title": "Canada",
+      "rank": 0.00046866032976809367
+    },
+    {
+      "id": 645042,
+      "title": "New York City",
+      "rank": 0.00044338507010176947
+    },
+    {
+      "id": 11039790,
+      "title": "Animal",
+      "rank": 0.00041225462591893823
+    },
+    {
+      "id": 606848,
+      "title": "Catholic Church",
+      "rank": 0.00040947454992913587
+    },
+    {
+      "id": 5405,
+      "title": "China",
+      "rank": 0.00040642734649648705
+    },
+    {
+      "id": 4689264,
+      "title": "Australia",
+      "rank": 0.00039709562738101273
+    },
+    {
+      "id": 14532,
+      "title": "Italy",
+      "rank": 0.0003875544101357721
+    },
+    {
+      "id": 17867,
+      "title": "London",
+      "rank": 0.00038500954135111597
+    },
+    {
+      "id": 15573,
+      "title": "Japan",
+      "rank": 0.0003826858376477718
+    },
+    {
+      "id": 25391,
+      "title": "Russia",
+      "rank": 0.000379828210052948
+    },
+    {
+      "id": 9316,
+      "title": "England",
+      "rank": 0.0003797292483501383
+    }
+  ]
+}

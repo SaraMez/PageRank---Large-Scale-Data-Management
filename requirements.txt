@@ -1,0 +1,5 @@
+pyspark>=3.5
+networkx
+numpy
+scipy
+matplotlib

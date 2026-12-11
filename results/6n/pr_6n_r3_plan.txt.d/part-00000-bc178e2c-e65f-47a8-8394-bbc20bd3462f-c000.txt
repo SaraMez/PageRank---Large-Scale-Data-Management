@@ -1,0 +1,67 @@
+=== itération 0 : 1 Exchange ===
+== Physical Plan ==
+*(6) HashAggregate(keys=[id#325L], functions=[sum(c#323), max(dang#324)])
++- Exchange hashpartitioning(id#325L, 96), ENSURE_REQUIREMENTS, [plan_id=412]
+   +- *(5) HashAggregate(keys=[id#325L], functions=[partial_sum(c#323), partial_max(dang#324)])
+      +- Union
+         :- *(3) Project [id#325L, (rank#228 / cast(deg#15 as double)) AS c#323, 0 AS dang#324]
+         :  +- *(3) Generate explode(dsts#11), [deg#15, rank#228], false, [id#325L]
+         :     +- *(3) Project [deg#15, dsts#11, rank#228]
+         :        +- *(3) ShuffledHashJoin [src#4L], [id#126L], Inner, BuildRight
+         :           :- *(1) Filter (isnotnull(src#4L) AND (size(dsts#11, true) > 0))
+         :           :  +- InMemoryTableScan [src#4L, deg#15, dsts#11], [isnotnull(src#4L), (size(dsts#11, true) > 0)]
+         :           :        +- InMemoryRelation [src#4L, deg#15, dsts#11], StorageLevel(disk, memory, 1 replicas)
+                                    ... (plan du cache : déjà matérialisé, non ré-exécuté)
+         :           +- *(2) Project [id#126L, rank#228]
+         :              +- *(2) Filter isnotnull(id#126L)
+         :                 +- *(2) Scan ExistingRDD[id#126L,rank#228,dang#143]
+         +- *(4) Project [id#333L, 0.0 AS c#329, dang#335]
+            +- *(4) Scan ExistingRDD[id#333L,rank#334,dang#335]
+
+
+
+=== itération 1 : 1 Exchange ===
+== Physical Plan ==
+*(6) HashAggregate(keys=[id#467L], functions=[sum(c#465), max(dang#466)])
++- Exchange hashpartitioning(id#467L, 96), ENSURE_REQUIREMENTS, [plan_id=548]
+   +- *(5) HashAggregate(keys=[id#467L], functions=[partial_sum(c#465), partial_max(dang#466)])
+      +- Union
+         :- *(3) Project [id#467L, (rank#349 / cast(deg#15 as double)) AS c#465, 0 AS dang#466]
+         :  +- *(3) Generate explode(dsts#11), [deg#15, rank#349], false, [id#467L]
+         :     +- *(3) Project [deg#15, dsts#11, rank#349]
+         :        +- *(3) ShuffledHashJoin [src#4L], [id#325L], Inner, BuildRight
+         :           :- *(1) Filter (isnotnull(src#4L) AND (size(dsts#11, true) > 0))
+         :           :  +- InMemoryTableScan [src#4L, deg#15, dsts#11], [isnotnull(src#4L), (size(dsts#11, true) > 0)]
+         :           :        +- InMemoryRelation [src#4L, deg#15, dsts#11], StorageLevel(disk, memory, 1 replicas)
+                                    ... (plan du cache : déjà matérialisé, non ré-exécuté)
+         :           +- *(2) Project [id#325L, rank#349]
+         :              +- *(2) Filter isnotnull(id#325L)
+         :                 +- *(2) Scan ExistingRDD[id#325L,rank#349,dang#345]
+         +- *(4) Project [id#475L, 0.0 AS c#471, dang#477]
+            +- *(4) Scan ExistingRDD[id#475L,rank#476,dang#477]
+
+
+
+=== itération 19 : 1 Exchange ===
+== Physical Plan ==
+*(6) HashAggregate(keys=[id#3023L], functions=[sum(c#3021), max(dang#3022)])
++- Exchange hashpartitioning(id#3023L, 96), ENSURE_REQUIREMENTS, [plan_id=2996]
+   +- *(5) HashAggregate(keys=[id#3023L], functions=[partial_sum(c#3021), partial_max(dang#3022)])
+      +- Union
+         :- *(3) Project [id#3023L, (rank#2905 / cast(deg#15 as double)) AS c#3021, 0 AS dang#3022]
+         :  +- *(3) Generate explode(dsts#11), [deg#15, rank#2905], false, [id#3023L]
+         :     +- *(3) Project [deg#15, dsts#11, rank#2905]
+         :        +- *(3) ShuffledHashJoin [src#4L], [id#2881L], Inner, BuildRight
+         :           :- *(1) Filter (isnotnull(src#4L) AND (size(dsts#11, true) > 0))
+         :           :  +- InMemoryTableScan [src#4L, deg#15, dsts#11], [isnotnull(src#4L), (size(dsts#11, true) > 0)]
+         :           :        +- InMemoryRelation [src#4L, deg#15, dsts#11], StorageLevel(disk, memory, 1 replicas)
+                                    ... (plan du cache : déjà matérialisé, non ré-exécuté)
+         :           +- *(2) Project [id#2881L, rank#2905]
+         :              +- *(2) Filter isnotnull(id#2881L)
+         :                 +- *(2) Scan ExistingRDD[id#2881L,rank#2905,dang#2901]
+         +- *(4) Project [id#3031L, 0.0 AS c#3027, dang#3033]
+            +- *(4) Scan ExistingRDD[id#3031L,rank#3032,dang#3033]
+
+
+
+

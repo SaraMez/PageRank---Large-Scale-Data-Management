@@ -1,0 +1,151 @@
+{
+  "label": "4n",
+  "run": 1,
+  "mode": "ppr",
+  "target_id": 67453,
+  "iterations": 20,
+  "damping": 0.85,
+  "partitions": 96,
+  "aqe": "off",
+  "default_parallelism": 16,
+  "n_pages": 13685337,
+  "n_sources": 13668917,
+  "n_edges": 163380007,
+  "prep_seconds": 112.26,
+  "iter_seconds": [
+    19.76,
+    21.12,
+    22.15,
+    24.96,
+    25.26,
+    28.6,
+    28.52,
+    27.4,
+    28.02,
+    27.78,
+    27.2,
+    28.01,
+    29.25,
+    21.31,
+    24.88,
+    21.35,
+    26.49,
+    27.79,
+    26.11,
+    26.29
+  ],
+  "iter_mean_seconds": 25.61,
+  "iter_median_seconds": 26.39,
+  "mass_check_seconds_mean": 0.42,
+  "sum_of_ranks_min": 0.9999999999999906,
+  "sum_of_ranks_max": 1.0000000000000049,
+  "max_abs_deviation_from_1": 9.43689570931383e-15,
+  "rank_partitions_after_checkpoint": 96,
+  "exchanges_per_iteration": {
+    "0": 1,
+    "1": 1,
+    "19": 1
+  },
+  "top": [
+    {
+      "id": 67453,
+      "title": "Nantes",
+      "rank": 0.15219946991904146
+    },
+    {
+      "id": 38523,
+      "title": "Departments of France",
+      "rank": 0.0019091455070668157
+    },
+    {
+      "id": 410219,
+      "title": "Communes of France",
+      "rank": 0.0016909323105278114
+    },
+    {
+      "id": 22989,
+      "title": "Paris",
+      "rank": 0.0012219076603371894
+    },
+    {
+      "id": 32927,
+      "title": "World War II",
+      "rank": 0.0010606051755238947
+    },
+    {
+      "id": 90579,
+      "title": "Loire-Atlantique",
+      "rank": 0.0010468218599944442
+    },
+    {
+      "id": 31464821,
+      "title": "Loire",
+      "rank": 0.0010395807849559562
+    },
+    {
+      "id": 3434750,
+      "title": "United States",
+      "rank": 0.0010377053333603778
+    },
+    {
+      "id": 38748,
+      "title": "Brittany",
+      "rank": 0.0008417610307571182
+    },
+    {
+      "id": 198748,
+      "title": "Pays de la Loire",
+      "rank": 0.0008362211165606033
+    },
+    {
+      "id": 11867,
+      "title": "Germany",
+      "rank": 0.0008250646251481301
+    },
+    {
+      "id": 31717,
+      "title": "United Kingdom",
+      "rank": 0.0008072891447702884
+    },
+    {
+      "id": 196444,
+      "title": "Communes of the Loire-Atlantique department",
+      "rank": 0.0007648156880243483
+    },
+    {
+      "id": 74493,
+      "title": "Prefectures in France",
+      "rank": 0.0007194758479721478
+    },
+    {
+      "id": 14532,
+      "title": "Italy",
+      "rank": 0.0006886994125479674
+    },
+    {
+      "id": 40888948,
+      "title": "Marseille",
+      "rank": 0.0006807944607458199
+    },
+    {
+      "id": 17730,
+      "title": "Latin",
+      "rank": 0.0006647692450459724
+    },
+    {
+      "id": 1570341,
+      "title": "Nantes Metropolis",
+      "rank": 0.0006443723045241577
+    },
+    {
+      "id": 11188,
+      "title": "French Revolution",
+      "rank": 0.0006377830938060923
+    },
+    {
+      "id": 26667,
+      "title": "Spain",
+      "rank": 0.0005994161149415173
+    }
+  ]
+}

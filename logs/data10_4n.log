@@ -1,0 +1,816 @@
+Job [6920f84a11c54f50ad3ab8701f54e42a] submitted.
+Waiting for job output...
+26/12/06 21:03:11 INFO SparkEnv: Registering MapOutputTracker
+26/12/06 21:03:11 INFO SparkEnv: Registering BlockManagerMaster
+26/12/06 21:03:12 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/06 21:03:12 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/06 21:03:13 INFO MetricsConfig: Loaded properties from hadoop-metrics2.properties
+26/12/06 21:03:13 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+26/12/06 21:03:13 INFO MetricsSystemImpl: google-hadoop-file-system metrics system started
+26/12/06 21:03:13 INFO DataprocSparkPlugin: Registered 188 driver metrics
+26/12/06 21:03:14 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.4:8032
+26/12/06 21:03:14 INFO AHSProxy: Connecting to Application History server at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.4:10200
+26/12/06 21:03:14 INFO Configuration: resource-types.xml not found
+26/12/06 21:03:14 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/12/06 21:03:15 INFO YarnClientImpl: Submitted application application_1796586102735_0011
+26/12/06 21:03:16 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.4:8030
+26/12/06 21:03:18 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/12/06 21:03:19 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://dataproc-temp-europe-west1-255978114411-xoiwdnh1/bb4bad2c-bae2-4408-bfd8-496836316a01/spark-job-history/application_1796586102735_0011.inprogress [CONTEXT ratelimit_period="1 MINUTES" ]
+26/12/06 21:03:31 WARN SimpleTableFunctionRegistry: The function read_files replaced a previously registered function.
+{
+  "label": "4n",
+  "run": 1,
+  "mode": "pr",
+  "target_id": null,
+  "iterations": 20,
+  "damping": 0.85,
+  "partitions": 96,
+  "aqe": "off",
+  "default_parallelism": 16,
+  "n_pages": 4622235,
+  "n_sources": 1366593,
+  "n_edges": 16352528,
+  "prep_seconds": 46.41,
+  "iter_seconds": [
+    9.23,
+    7.98,
+    6.39,
+    6.9,
+    6.16,
+    6.71,
+    6.36,
+    7.21,
+    5.81,
+    5.83,
+    5.41,
+    5.03,
+    5.23,
+    4.26,
+    4.67,
+    4.22,
+    4.64,
+    4.52,
+    4.35,
+    4.57
+  ],
+  "iter_mean_seconds": 5.77,
+  "iter_median_seconds": 5.61,
+  "mass_check_seconds_mean": 0.3,
+  "sum_of_ranks_min": 0.9999999999991807,
+  "sum_of_ranks_max": 1.000000000000939,
+  "max_abs_deviation_from_1": 9.390266342279574e-13,
+  "rank_partitions_after_checkpoint": 96,
+  "exchanges_per_iteration": {
+    "0": 1,
+    "1": 1,
+    "19": 1
+  }
+}
+ 1. United States  (3434750)  3.040011e-04
+ 2. Animal  (11039790)  2.405147e-04
+ 3. Arthropod  (19827221)  1.965678e-04
+ 4. Insect  (23366462)  1.893069e-04
+ 5. Association football  (10568)  1.665034e-04
+ 6. Germany  (11867)  1.539333e-04
+ 7. Moth  (66633)  1.460605e-04
+ 8. India  (14533)  1.441259e-04
+ 9. National Register of Historic Places  (64065)  1.367074e-04
+10. Lepidoptera  (53307)  1.167012e-04
+11. Canada  (5042916)  1.111566e-04
+12. Iran  (14653)  1.042517e-04
+13. Village  (53509)  1.022923e-04
+14. Hangul  (42538288)  1.021827e-04
+15. Departments of France  (38523)  1.019525e-04
+16. U.S. state  (18618239)  9.908127e-05
+17. Countries of the world  (21205103)  9.870730e-05
+18. Communes of France  (410219)  9.828259e-05
+19. List of sovereign states  (68253)  9.622239e-05
+20. Private Use Areas  (2318261)  9.378809e-05
+Job [6920f84a11c54f50ad3ab8701f54e42a] finished successfully.
+done: true
+driverControlFilesUri: gs://dataproc-staging-europe-west1-255978114411-4m7ltlto/google-cloud-dataproc-metainfo/bb4bad2c-bae2-4408-bfd8-496836316a01/jobs/6920f84a11c54f50ad3ab8701f54e42a/
+driverOutputResourceUri: gs://dataproc-staging-europe-west1-255978114411-4m7ltlto/google-cloud-dataproc-metainfo/bb4bad2c-bae2-4408-bfd8-496836316a01/jobs/6920f84a11c54f50ad3ab8701f54e42a/driveroutput
+jobUuid: a4ec4e99-7ad6-38b2-891d-35a1353f2b1d
+placement:
+  clusterName: pr-cluster
+  clusterUuid: bb4bad2c-bae2-4408-bfd8-496836316a01
+pysparkJob:
+  args:
+  - --links
+  - gs://pagerank-wiki-sarameziane23-516622/data10/links.parquet
+  - --titles
+  - gs://pagerank-wiki-sarameziane23-516622/data10/titles.parquet
+  - --mode
+  - pr
+  - --label
+  - 4n
+  - --run
+  - '1'
+  - --partitions
+  - '96'
+  - --out
+  - gs://pagerank-wiki-sarameziane23-516622/results_data10/4n
+  mainPythonFileUri: gs://pagerank-wiki-sarameziane23-516622/code/pagerank_core.py
+  properties:
+    spark.executor.instances: '8'
+reference:
+  jobId: 6920f84a11c54f50ad3ab8701f54e42a
+  projectId: pagerank-516622
+status:
+  state: DONE
+  stateStartTime: '2026-12-06T21:06:48.384430Z'
+statusHistory:
+- state: PENDING
+  stateStartTime: '2026-12-06T21:03:04.815803Z'
+- state: SETUP_DONE
+  stateStartTime: '2026-12-06T21:03:04.881282Z'
+- details: Agent reported job success
+  state: RUNNING
+  stateStartTime: '2026-12-06T21:03:05.164618Z'
+yarnApplications:
+- memoryMbSeconds: '8509707'
+  name: pagerank-pr-4n-r1
+  progress: 1.0
+  state: FINISHED
+  trackingUrl: http://pr-cluster-m.europe-west1-b.c.pagerank-516622.internal.:8088/proxy/application_1796586102735_0011/
+  vcoreSeconds: '3322'
+Job [c38ae9cb54f74ed6a336842e55e4069c] submitted.
+Waiting for job output...
+26/12/06 21:07:00 INFO SparkEnv: Registering MapOutputTracker
+26/12/06 21:07:00 INFO SparkEnv: Registering BlockManagerMaster
+26/12/06 21:07:00 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/06 21:07:00 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/06 21:07:01 INFO MetricsConfig: Loaded properties from hadoop-metrics2.properties
+26/12/06 21:07:01 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+26/12/06 21:07:01 INFO MetricsSystemImpl: google-hadoop-file-system metrics system started
+26/12/06 21:07:02 INFO DataprocSparkPlugin: Registered 188 driver metrics
+26/12/06 21:07:02 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.4:8032
+26/12/06 21:07:02 INFO AHSProxy: Connecting to Application History server at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.4:10200
+26/12/06 21:07:03 INFO Configuration: resource-types.xml not found
+26/12/06 21:07:03 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/12/06 21:07:04 INFO YarnClientImpl: Submitted application application_1796586102735_0012
+26/12/06 21:07:05 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.4:8030
+26/12/06 21:07:07 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/12/06 21:07:07 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://dataproc-temp-europe-west1-255978114411-xoiwdnh1/bb4bad2c-bae2-4408-bfd8-496836316a01/spark-job-history/application_1796586102735_0012.inprogress [CONTEXT ratelimit_period="1 MINUTES" ]
+26/12/06 21:07:18 WARN SimpleTableFunctionRegistry: The function read_files replaced a previously registered function.
+{
+  "label": "4n",
+  "run": 1,
+  "mode": "ppr",
+  "target_id": 67453,
+  "iterations": 20,
+  "damping": 0.85,
+  "partitions": 96,
+  "aqe": "off",
+  "default_parallelism": 16,
+  "n_pages": 4622235,
+  "n_sources": 1366593,
+  "n_edges": 16352528,
+  "prep_seconds": 47.73,
+  "iter_seconds": [
+    6.75,
+    8.08,
+    6.05,
+    6.33,
+    6.45,
+    6.23,
+    6.47,
+    6.11,
+    6.01,
+    6.02,
+    6.41,
+    6.02,
+    5.28,
+    4.26,
+    4.23,
+    4.25,
+    4.34,
+    4.47,
+    4.5,
+    4.86
+  ],
+  "iter_mean_seconds": 5.66,
+  "iter_median_seconds": 6.02,
+  "mass_check_seconds_mean": 0.28,
+  "sum_of_ranks_min": 0.9999999999999432,
+  "sum_of_ranks_max": 1.0000000000000009,
+  "max_abs_deviation_from_1": 5.684341886080802e-14,
+  "rank_partitions_after_checkpoint": 96,
+  "exchanges_per_iteration": {
+    "0": 1,
+    "1": 1,
+    "19": 1
+  }
+}
+ 1. Nantes  (67453)  5.153579e-01
+ 2. Brittany  (38748)  1.462972e-03
+ 3. Paris  (22989)  8.803235e-04
+ 4. Socialist Party (France)  (39565408)  8.676244e-04
+ 5. Mayor (France)  (44341731)  8.641839e-04
+ 6. Saint-Nazaire  (427412)  8.506034e-04
+ 7. French Revolution  (11188)  8.495511e-04
+ 8. Rennes  (46132)  8.441962e-04
+ 9. Loire  (31464821)  8.358975e-04
+10. Loire-Atlantique  (90579)  8.349235e-04
+11. Angers  (82357)  8.322524e-04
+12. United Kingdom  (31717)  8.286504e-04
+13. Pays de la Loire  (198748)  8.266702e-04
+14. Italy  (14532)  8.200563e-04
+15. Maine-et-Loire  (67523)  8.107949e-04
+16. Duchy of Brittany  (286865)  8.089818e-04
+17. Loire Valley  (81870)  7.991227e-04
+18. Departments of France  (38523)  7.978098e-04
+19. Nantes-Brest canal  (4243116)  7.976915e-04
+20. Gallo language  (693712)  7.950923e-04
+Job [c38ae9cb54f74ed6a336842e55e4069c] finished successfully.
+done: true
+driverControlFilesUri: gs://dataproc-staging-europe-west1-255978114411-4m7ltlto/google-cloud-dataproc-metainfo/bb4bad2c-bae2-4408-bfd8-496836316a01/jobs/c38ae9cb54f74ed6a336842e55e4069c/
+driverOutputResourceUri: gs://dataproc-staging-europe-west1-255978114411-4m7ltlto/google-cloud-dataproc-metainfo/bb4bad2c-bae2-4408-bfd8-496836316a01/jobs/c38ae9cb54f74ed6a336842e55e4069c/driveroutput
+jobUuid: c70c41a7-bbe8-3128-ae74-121e1b8bcd9a
+placement:
+  clusterName: pr-cluster
+  clusterUuid: bb4bad2c-bae2-4408-bfd8-496836316a01
+pysparkJob:
+  args:
+  - --links
+  - gs://pagerank-wiki-sarameziane23-516622/data10/links.parquet
+  - --titles
+  - gs://pagerank-wiki-sarameziane23-516622/data10/titles.parquet
+  - --mode
+  - ppr
+  - --label
+  - 4n
+  - --run
+  - '1'
+  - --partitions
+  - '96'
+  - --out
+  - gs://pagerank-wiki-sarameziane23-516622/results_data10/4n
+  mainPythonFileUri: gs://pagerank-wiki-sarameziane23-516622/code/pagerank_core.py
+  properties:
+    spark.executor.instances: '8'
+reference:
+  jobId: c38ae9cb54f74ed6a336842e55e4069c
+  projectId: pagerank-516622
+status:
+  state: DONE
+  stateStartTime: '2026-12-06T21:10:34.408437Z'
+statusHistory:
+- state: PENDING
+  stateStartTime: '2026-12-06T21:06:54.291943Z'
+- state: SETUP_DONE
+  stateStartTime: '2026-12-06T21:06:54.363235Z'
+- details: Agent reported job success
+  state: RUNNING
+  stateStartTime: '2026-12-06T21:06:54.605685Z'
+yarnApplications:
+- memoryMbSeconds: '8406771'
+  name: pagerank-ppr-4n-r1
+  progress: 1.0
+  state: FINISHED
+  trackingUrl: http://pr-cluster-m.europe-west1-b.c.pagerank-516622.internal.:8088/proxy/application_1796586102735_0012/
+  vcoreSeconds: '3280'
+Job [2129a20dac86488b9960e0ea4ce0fabd] submitted.
+Waiting for job output...
+26/12/06 21:10:50 INFO SparkEnv: Registering MapOutputTracker
+26/12/06 21:10:50 INFO SparkEnv: Registering BlockManagerMaster
+26/12/06 21:10:50 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/06 21:10:51 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/06 21:10:52 INFO MetricsConfig: Loaded properties from hadoop-metrics2.properties
+26/12/06 21:10:52 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+26/12/06 21:10:52 INFO MetricsSystemImpl: google-hadoop-file-system metrics system started
+26/12/06 21:10:52 INFO DataprocSparkPlugin: Registered 188 driver metrics
+26/12/06 21:10:52 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.4:8032
+26/12/06 21:10:53 INFO AHSProxy: Connecting to Application History server at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.4:10200
+26/12/06 21:10:53 INFO Configuration: resource-types.xml not found
+26/12/06 21:10:53 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/12/06 21:10:54 INFO YarnClientImpl: Submitted application application_1796586102735_0013
+26/12/06 21:10:55 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.4:8030
+26/12/06 21:10:57 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/12/06 21:10:57 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://dataproc-temp-europe-west1-255978114411-xoiwdnh1/bb4bad2c-bae2-4408-bfd8-496836316a01/spark-job-history/application_1796586102735_0013.inprogress [CONTEXT ratelimit_period="1 MINUTES" ]
+26/12/06 21:11:07 WARN SimpleTableFunctionRegistry: The function read_files replaced a previously registered function.
+{
+  "label": "4n",
+  "run": 2,
+  "mode": "pr",
+  "target_id": null,
+  "iterations": 20,
+  "damping": 0.85,
+  "partitions": 96,
+  "aqe": "off",
+  "default_parallelism": 16,
+  "n_pages": 4622235,
+  "n_sources": 1366593,
+  "n_edges": 16352528,
+  "prep_seconds": 44.36,
+  "iter_seconds": [
+    7.73,
+    7.03,
+    6.2,
+    5.94,
+    6.16,
+    5.9,
+    6.15,
+    5.79,
+    5.81,
+    5.72,
+    5.7,
+    5.86,
+    5.55,
+    4.3,
+    4.96,
+    4.31,
+    4.19,
+    4.41,
+    4.56,
+    4.5
+  ],
+  "iter_mean_seconds": 5.54,
+  "iter_median_seconds": 5.76,
+  "mass_check_seconds_mean": 0.31,
+  "sum_of_ranks_min": 0.9999999999991818,
+  "sum_of_ranks_max": 1.0000000000009428,
+  "max_abs_deviation_from_1": 9.42801392511683e-13,
+  "rank_partitions_after_checkpoint": 96,
+  "exchanges_per_iteration": {
+    "0": 1,
+    "1": 1,
+    "19": 1
+  }
+}
+ 1. United States  (3434750)  3.040011e-04
+ 2. Animal  (11039790)  2.405147e-04
+ 3. Arthropod  (19827221)  1.965678e-04
+ 4. Insect  (23366462)  1.893069e-04
+ 5. Association football  (10568)  1.665034e-04
+ 6. Germany  (11867)  1.539333e-04
+ 7. Moth  (66633)  1.460605e-04
+ 8. India  (14533)  1.441259e-04
+ 9. National Register of Historic Places  (64065)  1.367074e-04
+10. Lepidoptera  (53307)  1.167012e-04
+11. Canada  (5042916)  1.111566e-04
+12. Iran  (14653)  1.042517e-04
+13. Village  (53509)  1.022923e-04
+14. Hangul  (42538288)  1.021827e-04
+15. Departments of France  (38523)  1.019525e-04
+16. U.S. state  (18618239)  9.908127e-05
+17. Countries of the world  (21205103)  9.870730e-05
+18. Communes of France  (410219)  9.828259e-05
+19. List of sovereign states  (68253)  9.622239e-05
+20. Private Use Areas  (2318261)  9.378809e-05
+Job [2129a20dac86488b9960e0ea4ce0fabd] finished successfully.
+done: true
+driverControlFilesUri: gs://dataproc-staging-europe-west1-255978114411-4m7ltlto/google-cloud-dataproc-metainfo/bb4bad2c-bae2-4408-bfd8-496836316a01/jobs/2129a20dac86488b9960e0ea4ce0fabd/
+driverOutputResourceUri: gs://dataproc-staging-europe-west1-255978114411-4m7ltlto/google-cloud-dataproc-metainfo/bb4bad2c-bae2-4408-bfd8-496836316a01/jobs/2129a20dac86488b9960e0ea4ce0fabd/driveroutput
+jobUuid: 18ad2ddb-5107-3a61-b796-4af21bc9a21d
+placement:
+  clusterName: pr-cluster
+  clusterUuid: bb4bad2c-bae2-4408-bfd8-496836316a01
+pysparkJob:
+  args:
+  - --links
+  - gs://pagerank-wiki-sarameziane23-516622/data10/links.parquet
+  - --titles
+  - gs://pagerank-wiki-sarameziane23-516622/data10/titles.parquet
+  - --mode
+  - pr
+  - --label
+  - 4n
+  - --run
+  - '2'
+  - --partitions
+  - '96'
+  - --out
+  - gs://pagerank-wiki-sarameziane23-516622/results_data10/4n
+  mainPythonFileUri: gs://pagerank-wiki-sarameziane23-516622/code/pagerank_core.py
+  properties:
+    spark.executor.instances: '8'
+reference:
+  jobId: 2129a20dac86488b9960e0ea4ce0fabd
+  projectId: pagerank-516622
+status:
+  state: DONE
+  stateStartTime: '2026-12-06T21:14:12.635569Z'
+statusHistory:
+- state: PENDING
+  stateStartTime: '2026-12-06T21:10:44.779378Z'
+- state: SETUP_DONE
+  stateStartTime: '2026-12-06T21:10:44.830242Z'
+- details: Agent reported job success
+  state: RUNNING
+  stateStartTime: '2026-12-06T21:10:45.099672Z'
+yarnApplications:
+- memoryMbSeconds: '7936949'
+  name: pagerank-pr-4n-r2
+  progress: 1.0
+  state: FINISHED
+  trackingUrl: http://pr-cluster-m.europe-west1-b.c.pagerank-516622.internal.:8088/proxy/application_1796586102735_0013/
+  vcoreSeconds: '3096'
+Job [5dd97e7bbc6f438784972d0e3548eaad] submitted.
+Waiting for job output...
+26/12/06 21:14:26 INFO SparkEnv: Registering MapOutputTracker
+26/12/06 21:14:26 INFO SparkEnv: Registering BlockManagerMaster
+26/12/06 21:14:26 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/06 21:14:27 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/06 21:14:27 INFO MetricsConfig: Loaded properties from hadoop-metrics2.properties
+26/12/06 21:14:27 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+26/12/06 21:14:27 INFO MetricsSystemImpl: google-hadoop-file-system metrics system started
+26/12/06 21:14:28 INFO DataprocSparkPlugin: Registered 188 driver metrics
+26/12/06 21:14:28 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.4:8032
+26/12/06 21:14:28 INFO AHSProxy: Connecting to Application History server at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.4:10200
+26/12/06 21:14:29 INFO Configuration: resource-types.xml not found
+26/12/06 21:14:29 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/12/06 21:14:30 INFO YarnClientImpl: Submitted application application_1796586102735_0014
+26/12/06 21:14:31 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.4:8030
+26/12/06 21:14:32 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/12/06 21:14:33 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://dataproc-temp-europe-west1-255978114411-xoiwdnh1/bb4bad2c-bae2-4408-bfd8-496836316a01/spark-job-history/application_1796586102735_0014.inprogress [CONTEXT ratelimit_period="1 MINUTES" ]
+26/12/06 21:14:43 WARN SimpleTableFunctionRegistry: The function read_files replaced a previously registered function.
+{
+  "label": "4n",
+  "run": 2,
+  "mode": "ppr",
+  "target_id": 67453,
+  "iterations": 20,
+  "damping": 0.85,
+  "partitions": 96,
+  "aqe": "off",
+  "default_parallelism": 16,
+  "n_pages": 4622235,
+  "n_sources": 1366593,
+  "n_edges": 16352528,
+  "prep_seconds": 48.14,
+  "iter_seconds": [
+    7.38,
+    6.65,
+    6.11,
+    6.11,
+    6.6,
+    6.29,
+    6.22,
+    6.25,
+    5.96,
+    5.93,
+    5.87,
+    5.84,
+    4.27,
+    5.41,
+    4.32,
+    4.81,
+    5.15,
+    4.46,
+    4.61,
+    4.24
+  ],
+  "iter_mean_seconds": 5.62,
+  "iter_median_seconds": 5.9,
+  "mass_check_seconds_mean": 0.28,
+  "sum_of_ranks_min": 0.9999999999999428,
+  "sum_of_ranks_max": 1.0000000000000009,
+  "max_abs_deviation_from_1": 5.717648576819556e-14,
+  "rank_partitions_after_checkpoint": 96,
+  "exchanges_per_iteration": {
+    "0": 1,
+    "1": 1,
+    "19": 1
+  }
+}
+ 1. Nantes  (67453)  5.153579e-01
+ 2. Brittany  (38748)  1.462972e-03
+ 3. Paris  (22989)  8.803235e-04
+ 4. Socialist Party (France)  (39565408)  8.676244e-04
+ 5. Mayor (France)  (44341731)  8.641839e-04
+ 6. Saint-Nazaire  (427412)  8.506034e-04
+ 7. French Revolution  (11188)  8.495511e-04
+ 8. Rennes  (46132)  8.441962e-04
+ 9. Loire  (31464821)  8.358975e-04
+10. Loire-Atlantique  (90579)  8.349235e-04
+11. Angers  (82357)  8.322524e-04
+12. United Kingdom  (31717)  8.286504e-04
+13. Pays de la Loire  (198748)  8.266702e-04
+14. Italy  (14532)  8.200563e-04
+15. Maine-et-Loire  (67523)  8.107949e-04
+16. Duchy of Brittany  (286865)  8.089818e-04
+17. Loire Valley  (81870)  7.991227e-04
+18. Departments of France  (38523)  7.978098e-04
+19. Nantes-Brest canal  (4243116)  7.976915e-04
+20. Gallo language  (693712)  7.950923e-04
+Job [5dd97e7bbc6f438784972d0e3548eaad] finished successfully.
+done: true
+driverControlFilesUri: gs://dataproc-staging-europe-west1-255978114411-4m7ltlto/google-cloud-dataproc-metainfo/bb4bad2c-bae2-4408-bfd8-496836316a01/jobs/5dd97e7bbc6f438784972d0e3548eaad/
+driverOutputResourceUri: gs://dataproc-staging-europe-west1-255978114411-4m7ltlto/google-cloud-dataproc-metainfo/bb4bad2c-bae2-4408-bfd8-496836316a01/jobs/5dd97e7bbc6f438784972d0e3548eaad/driveroutput
+jobUuid: f251e485-d3f6-3068-8800-a49ad10700ad
+placement:
+  clusterName: pr-cluster
+  clusterUuid: bb4bad2c-bae2-4408-bfd8-496836316a01
+pysparkJob:
+  args:
+  - --links
+  - gs://pagerank-wiki-sarameziane23-516622/data10/links.parquet
+  - --titles
+  - gs://pagerank-wiki-sarameziane23-516622/data10/titles.parquet
+  - --mode
+  - ppr
+  - --label
+  - 4n
+  - --run
+  - '2'
+  - --partitions
+  - '96'
+  - --out
+  - gs://pagerank-wiki-sarameziane23-516622/results_data10/4n
+  mainPythonFileUri: gs://pagerank-wiki-sarameziane23-516622/code/pagerank_core.py
+  properties:
+    spark.executor.instances: '8'
+reference:
+  jobId: 5dd97e7bbc6f438784972d0e3548eaad
+  projectId: pagerank-516622
+status:
+  state: DONE
+  stateStartTime: '2026-12-06T21:17:52.760137Z'
+statusHistory:
+- state: PENDING
+  stateStartTime: '2026-12-06T21:14:20.469524Z'
+- state: SETUP_DONE
+  stateStartTime: '2026-12-06T21:14:20.559169Z'
+- details: Agent reported job success
+  state: RUNNING
+  stateStartTime: '2026-12-06T21:14:20.839135Z'
+yarnApplications:
+- memoryMbSeconds: '8092939'
+  name: pagerank-ppr-4n-r2
+  progress: 1.0
+  state: FINISHED
+  trackingUrl: http://pr-cluster-m.europe-west1-b.c.pagerank-516622.internal.:8088/proxy/application_1796586102735_0014/
+  vcoreSeconds: '3160'
+Job [5f3e9e45584f451a8eb42a88f7b32986] submitted.
+Waiting for job output...
+26/12/06 21:18:10 INFO SparkEnv: Registering MapOutputTracker
+26/12/06 21:18:10 INFO SparkEnv: Registering BlockManagerMaster
+26/12/06 21:18:10 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/06 21:18:10 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/06 21:18:11 INFO MetricsConfig: Loaded properties from hadoop-metrics2.properties
+26/12/06 21:18:11 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+26/12/06 21:18:11 INFO MetricsSystemImpl: google-hadoop-file-system metrics system started
+26/12/06 21:18:11 INFO DataprocSparkPlugin: Registered 188 driver metrics
+26/12/06 21:18:12 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.4:8032
+26/12/06 21:18:12 INFO AHSProxy: Connecting to Application History server at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.4:10200
+26/12/06 21:18:12 INFO Configuration: resource-types.xml not found
+26/12/06 21:18:12 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/12/06 21:18:13 INFO YarnClientImpl: Submitted application application_1796586102735_0015
+26/12/06 21:18:14 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.4:8030
+26/12/06 21:18:16 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/12/06 21:18:16 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://dataproc-temp-europe-west1-255978114411-xoiwdnh1/bb4bad2c-bae2-4408-bfd8-496836316a01/spark-job-history/application_1796586102735_0015.inprogress [CONTEXT ratelimit_period="1 MINUTES" ]
+26/12/06 21:18:27 WARN SimpleTableFunctionRegistry: The function read_files replaced a previously registered function.
+{
+  "label": "4n",
+  "run": 3,
+  "mode": "pr",
+  "target_id": null,
+  "iterations": 20,
+  "damping": 0.85,
+  "partitions": 96,
+  "aqe": "off",
+  "default_parallelism": 16,
+  "n_pages": 4622235,
+  "n_sources": 1366593,
+  "n_edges": 16352528,
+  "prep_seconds": 45.3,
+  "iter_seconds": [
+    8.46,
+    7.35,
+    5.71,
+    6.47,
+    6.28,
+    6.59,
+    6.02,
+    6.16,
+    5.95,
+    5.95,
+    5.64,
+    5.58,
+    5.43,
+    4.48,
+    4.62,
+    5.02,
+    4.47,
+    4.96,
+    4.35,
+    4.88
+  ],
+  "iter_mean_seconds": 5.72,
+  "iter_median_seconds": 5.68,
+  "mass_check_seconds_mean": 0.29,
+  "sum_of_ranks_min": 0.9999999999991819,
+  "sum_of_ranks_max": 1.000000000000937,
+  "max_abs_deviation_from_1": 9.370282327836321e-13,
+  "rank_partitions_after_checkpoint": 96,
+  "exchanges_per_iteration": {
+    "0": 1,
+    "1": 1,
+    "19": 1
+  }
+}
+ 1. United States  (3434750)  3.040011e-04
+ 2. Animal  (11039790)  2.405147e-04
+ 3. Arthropod  (19827221)  1.965678e-04
+ 4. Insect  (23366462)  1.893069e-04
+ 5. Association football  (10568)  1.665034e-04
+ 6. Germany  (11867)  1.539333e-04
+ 7. Moth  (66633)  1.460605e-04
+ 8. India  (14533)  1.441259e-04
+ 9. National Register of Historic Places  (64065)  1.367074e-04
+10. Lepidoptera  (53307)  1.167012e-04
+11. Canada  (5042916)  1.111566e-04
+12. Iran  (14653)  1.042517e-04
+13. Village  (53509)  1.022923e-04
+14. Hangul  (42538288)  1.021827e-04
+15. Departments of France  (38523)  1.019525e-04
+16. U.S. state  (18618239)  9.908127e-05
+17. Countries of the world  (21205103)  9.870730e-05
+18. Communes of France  (410219)  9.828259e-05
+19. List of sovereign states  (68253)  9.622239e-05
+20. Private Use Areas  (2318261)  9.378809e-05
+Job [5f3e9e45584f451a8eb42a88f7b32986] finished successfully.
+done: true
+driverControlFilesUri: gs://dataproc-staging-europe-west1-255978114411-4m7ltlto/google-cloud-dataproc-metainfo/bb4bad2c-bae2-4408-bfd8-496836316a01/jobs/5f3e9e45584f451a8eb42a88f7b32986/
+driverOutputResourceUri: gs://dataproc-staging-europe-west1-255978114411-4m7ltlto/google-cloud-dataproc-metainfo/bb4bad2c-bae2-4408-bfd8-496836316a01/jobs/5f3e9e45584f451a8eb42a88f7b32986/driveroutput
+jobUuid: 9efe0ae1-b88d-33a7-8f31-b52005ddb3ea
+placement:
+  clusterName: pr-cluster
+  clusterUuid: bb4bad2c-bae2-4408-bfd8-496836316a01
+pysparkJob:
+  args:
+  - --links
+  - gs://pagerank-wiki-sarameziane23-516622/data10/links.parquet
+  - --titles
+  - gs://pagerank-wiki-sarameziane23-516622/data10/titles.parquet
+  - --mode
+  - pr
+  - --label
+  - 4n
+  - --run
+  - '3'
+  - --partitions
+  - '96'
+  - --out
+  - gs://pagerank-wiki-sarameziane23-516622/results_data10/4n
+  mainPythonFileUri: gs://pagerank-wiki-sarameziane23-516622/code/pagerank_core.py
+  properties:
+    spark.executor.instances: '8'
+reference:
+  jobId: 5f3e9e45584f451a8eb42a88f7b32986
+  projectId: pagerank-516622
+status:
+  state: DONE
+  stateStartTime: '2026-12-06T21:21:34.607315Z'
+statusHistory:
+- state: PENDING
+  stateStartTime: '2026-12-06T21:18:03.750130Z'
+- state: SETUP_DONE
+  stateStartTime: '2026-12-06T21:18:03.826247Z'
+- details: Agent reported job success
+  state: RUNNING
+  stateStartTime: '2026-12-06T21:18:04.084473Z'
+yarnApplications:
+- memoryMbSeconds: '8043506'
+  name: pagerank-pr-4n-r3
+  progress: 1.0
+  state: FINISHED
+  trackingUrl: http://pr-cluster-m.europe-west1-b.c.pagerank-516622.internal.:8088/proxy/application_1796586102735_0015/
+  vcoreSeconds: '3136'
+Job [8e4b2a647e4f4ac2abdcdb880e714279] submitted.
+Waiting for job output...
+26/12/06 21:21:49 INFO SparkEnv: Registering MapOutputTracker
+26/12/06 21:21:49 INFO SparkEnv: Registering BlockManagerMaster
+26/12/06 21:21:50 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/06 21:21:50 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/06 21:21:51 INFO MetricsConfig: Loaded properties from hadoop-metrics2.properties
+26/12/06 21:21:51 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+26/12/06 21:21:51 INFO MetricsSystemImpl: google-hadoop-file-system metrics system started
+26/12/06 21:21:51 INFO DataprocSparkPlugin: Registered 188 driver metrics
+26/12/06 21:21:52 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.4:8032
+26/12/06 21:21:52 INFO AHSProxy: Connecting to Application History server at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.4:10200
+26/12/06 21:21:52 INFO Configuration: resource-types.xml not found
+26/12/06 21:21:52 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/12/06 21:21:53 INFO YarnClientImpl: Submitted application application_1796586102735_0016
+26/12/06 21:21:54 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.4:8030
+26/12/06 21:21:56 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/12/06 21:21:57 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://dataproc-temp-europe-west1-255978114411-xoiwdnh1/bb4bad2c-bae2-4408-bfd8-496836316a01/spark-job-history/application_1796586102735_0016.inprogress [CONTEXT ratelimit_period="1 MINUTES" ]
+26/12/06 21:22:05 WARN SimpleTableFunctionRegistry: The function read_files replaced a previously registered function.
+{
+  "label": "4n",
+  "run": 3,
+  "mode": "ppr",
+  "target_id": 67453,
+  "iterations": 20,
+  "damping": 0.85,
+  "partitions": 96,
+  "aqe": "off",
+  "default_parallelism": 16,
+  "n_pages": 4622235,
+  "n_sources": 1366593,
+  "n_edges": 16352528,
+  "prep_seconds": 48.02,
+  "iter_seconds": [
+    7.23,
+    6.45,
+    5.82,
+    6.18,
+    6.31,
+    6.49,
+    6.67,
+    5.97,
+    6.02,
+    6.17,
+    5.97,
+    6.18,
+    5.97,
+    4.4,
+    4.54,
+    4.8,
+    4.08,
+    4.16,
+    4.2,
+    4.49
+  ],
+  "iter_mean_seconds": 5.61,
+  "iter_median_seconds": 5.97,
+  "mass_check_seconds_mean": 0.27,
+  "sum_of_ranks_min": 0.9999999999999425,
+  "sum_of_ranks_max": 1.0000000000000007,
+  "max_abs_deviation_from_1": 5.750955267558311e-14,
+  "rank_partitions_after_checkpoint": 96,
+  "exchanges_per_iteration": {
+    "0": 1,
+    "1": 1,
+    "19": 1
+  }
+}
+ 1. Nantes  (67453)  5.153579e-01
+ 2. Brittany  (38748)  1.462972e-03
+ 3. Paris  (22989)  8.803235e-04
+ 4. Socialist Party (France)  (39565408)  8.676244e-04
+ 5. Mayor (France)  (44341731)  8.641839e-04
+ 6. Saint-Nazaire  (427412)  8.506034e-04
+ 7. French Revolution  (11188)  8.495511e-04
+ 8. Rennes  (46132)  8.441962e-04
+ 9. Loire  (31464821)  8.358975e-04
+10. Loire-Atlantique  (90579)  8.349235e-04
+11. Angers  (82357)  8.322524e-04
+12. United Kingdom  (31717)  8.286504e-04
+13. Pays de la Loire  (198748)  8.266702e-04
+14. Italy  (14532)  8.200563e-04
+15. Maine-et-Loire  (67523)  8.107949e-04
+16. Duchy of Brittany  (286865)  8.089818e-04
+17. Loire Valley  (81870)  7.991227e-04
+18. Departments of France  (38523)  7.978098e-04
+19. Nantes-Brest canal  (4243116)  7.976915e-04
+20. Gallo language  (693712)  7.950923e-04
+Job [8e4b2a647e4f4ac2abdcdb880e714279] finished successfully.
+done: true
+driverControlFilesUri: gs://dataproc-staging-europe-west1-255978114411-4m7ltlto/google-cloud-dataproc-metainfo/bb4bad2c-bae2-4408-bfd8-496836316a01/jobs/8e4b2a647e4f4ac2abdcdb880e714279/
+driverOutputResourceUri: gs://dataproc-staging-europe-west1-255978114411-4m7ltlto/google-cloud-dataproc-metainfo/bb4bad2c-bae2-4408-bfd8-496836316a01/jobs/8e4b2a647e4f4ac2abdcdb880e714279/driveroutput
+jobUuid: 4434243d-acbb-3b9f-ac28-bbce828409b0
+placement:
+  clusterName: pr-cluster
+  clusterUuid: bb4bad2c-bae2-4408-bfd8-496836316a01
+pysparkJob:
+  args:
+  - --links
+  - gs://pagerank-wiki-sarameziane23-516622/data10/links.parquet
+  - --titles
+  - gs://pagerank-wiki-sarameziane23-516622/data10/titles.parquet
+  - --mode
+  - ppr
+  - --label
+  - 4n
+  - --run
+  - '3'
+  - --partitions
+  - '96'
+  - --out
+  - gs://pagerank-wiki-sarameziane23-516622/results_data10/4n
+  mainPythonFileUri: gs://pagerank-wiki-sarameziane23-516622/code/pagerank_core.py
+  properties:
+    spark.executor.instances: '8'
+reference:
+  jobId: 8e4b2a647e4f4ac2abdcdb880e714279
+  projectId: pagerank-516622
+status:
+  state: DONE
+  stateStartTime: '2026-12-06T21:25:13.086650Z'
+statusHistory:
+- state: PENDING
+  stateStartTime: '2026-12-06T21:21:43.149816Z'
+- state: SETUP_DONE
+  stateStartTime: '2026-12-06T21:21:43.218162Z'
+- details: Agent reported job success
+  state: RUNNING
+  stateStartTime: '2026-12-06T21:21:43.490884Z'
+yarnApplications:
+- memoryMbSeconds: '7977677'
+  name: pagerank-ppr-4n-r3
+  progress: 1.0
+  state: FINISHED
+  trackingUrl: http://pr-cluster-m.europe-west1-b.c.pagerank-516622.internal.:8088/proxy/application_1796586102735_0016/
+  vcoreSeconds: '3112'

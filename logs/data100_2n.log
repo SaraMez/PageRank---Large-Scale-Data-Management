@@ -1,0 +1,1487 @@
+Job [b31238ea827f4ddeb69b99dac3264161] submitted.
+Waiting for job output...
+26/12/07 09:57:35 INFO SparkEnv: Registering MapOutputTracker
+26/12/07 09:57:35 INFO SparkEnv: Registering BlockManagerMaster
+26/12/07 09:57:35 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/07 09:57:36 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/07 09:57:36 INFO MetricsConfig: Loaded properties from hadoop-metrics2.properties
+26/12/07 09:57:37 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+26/12/07 09:57:37 INFO MetricsSystemImpl: google-hadoop-file-system metrics system started
+26/12/07 09:57:37 INFO DataprocSparkPlugin: Registered 188 driver metrics
+26/12/07 09:57:37 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.11:8032
+26/12/07 09:57:37 INFO AHSProxy: Connecting to Application History server at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.11:10200
+26/12/07 09:57:38 INFO Configuration: resource-types.xml not found
+26/12/07 09:57:38 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/12/07 09:57:38 INFO YarnClientImpl: Submitted application application_1796631684516_0003
+26/12/07 09:57:39 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.11:8030
+26/12/07 09:57:41 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/12/07 09:57:42 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://dataproc-temp-europe-west1-255978114411-xoiwdnh1/c7ef9bc2-78b3-4889-90ad-161c5a4d8c9c/spark-job-history/application_1796631684516_0003.inprogress [CONTEXT ratelimit_period="1 MINUTES" ]
+26/12/07 09:57:51 WARN SimpleTableFunctionRegistry: The function read_files replaced a previously registered function.
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_74 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_18 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_4 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_0 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_83 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_85 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_29 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_84 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_20 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_71 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_50 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_76 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_43 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_76 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_18 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_16 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_71 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_81 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_37 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_92 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_44 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_41 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_94 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_79 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_50 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_8 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_58 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_17 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_51 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_43 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_87 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_36 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_21 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_22 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_56 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_12 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_57 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_45 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_30 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_84 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_61 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_48 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_36 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_59 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_13 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_72 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_27 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_69 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_86 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_15 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_14 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_52 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_6 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_23 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_32 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_52 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_28 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_12 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_66 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_37 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_34 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_43 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_81 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_47 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_66 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_58 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_54 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_69 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_88 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_92 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_64 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_67 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_74 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_30 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_93 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_76 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_59 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_76 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_83 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_41 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_78 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_79 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_74 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_58 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_20 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_59 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_68 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_17 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_13 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_91 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_42 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_35 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_9 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_72 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_51 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_23 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_70 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_9 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_59 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_27 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_27 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_94 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_92 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_89 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_26 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_44 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_63 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_82 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_34 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_66 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_90 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_26 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_22 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_46 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_16 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_52 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_65 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_21 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_42 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_88 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_2 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_6 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_2 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_10 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_35 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_87 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_45 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_2 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_91 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_9 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_50 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_8 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_80 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_29 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_34 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_5 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_94 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_8 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_64 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_5 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_65 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_37 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_8 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_77 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_40 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_88 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_55 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_20 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_6 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_17 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_57 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_1 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_36 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_36 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_64 !
+26/12/07 10:14:54 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_1 !
+26/12/07 10:14:54 WARN YarnAllocator: Container from a bad node: container_1796631684516_0003_01_000001 on host: pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 10:14:54.603]Container killed on request. Exit code is 143
+[2026-12-07 10:14:54.604]Container exited with a non-zero exit code 143. 
+[2026-12-07 10:14:54.604]Killed by external signal
+.
+26/12/07 10:14:54 WARN YarnSchedulerBackend$YarnSchedulerEndpoint: Requesting driver to remove executor 1 for reason Container from a bad node: container_1796631684516_0003_01_000001 on host: pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 10:14:54.603]Container killed on request. Exit code is 143
+[2026-12-07 10:14:54.604]Container exited with a non-zero exit code 143. 
+[2026-12-07 10:14:54.604]Killed by external signal
+.
+26/12/07 10:14:54 ERROR YarnScheduler: Lost executor 1 on pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal: Container from a bad node: container_1796631684516_0003_01_000001 on host: pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 10:14:54.603]Container killed on request. Exit code is 143
+[2026-12-07 10:14:54.604]Container exited with a non-zero exit code 143. 
+[2026-12-07 10:14:54.604]Killed by external signal
+.
+26/12/07 10:14:54 WARN TaskSetManager: Lost task 0.0 in stage 117.0 (TID 8373) (pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal executor 1): ExecutorLostFailure (executor 1 exited caused by one of the running tasks) Reason: Container from a bad node: container_1796631684516_0003_01_000001 on host: pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 10:14:54.603]Container killed on request. Exit code is 143
+[2026-12-07 10:14:54.604]Container exited with a non-zero exit code 143. 
+[2026-12-07 10:14:54.604]Killed by external signal
+.
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_57 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_31 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_48 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_20 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_61 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_14 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_57 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_74 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_15 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_28 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_91 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_28 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_38 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_38 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_26 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_80 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_79 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_54 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_46 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_35 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_41 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_4 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_89 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_75 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_13 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_78 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_7 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_72 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_63 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_83 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_88 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_83 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_47 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_31 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_38 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_35 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_49 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_95 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_93 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_72 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_17 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_84 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_31 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_50 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_54 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_87 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_28 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_71 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_84 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_37 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_71 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_30 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_45 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_11 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_1 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_56 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_11 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_92 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_38 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_86 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_79 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_56 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_62 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_11 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_23 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_46 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_21 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_52 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_15 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_3 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_82 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_18 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_31 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_75 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_11 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_66 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_16 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_83 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_8 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_75 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_28 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_67 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_48 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_24 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_33 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_65 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_91 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_56 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_53 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_3 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_5 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_49 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_14 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_28 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_6 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_25 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_2 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_0 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_36 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_84 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_94 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_40 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_92 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_95 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_26 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_68 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_73 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_8 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_43 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_50 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_44 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_71 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_22 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_58 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_51 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_67 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_68 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_3 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_68 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_22 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_20 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_82 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_63 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_92 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_44 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_55 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_60 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_78 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_63 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_37 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_62 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_95 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_7 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_7 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_39 !
+26/12/07 10:14:59 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_19 !
+26/12/07 10:14:59 WARN YarnAllocator: Container from a bad node: container_1796631684516_0003_01_000004 on host: pr-cluster-w-0.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 10:14:59.578]Container killed on request. Exit code is 143
+[2026-12-07 10:14:59.578]Container exited with a non-zero exit code 143. 
+[2026-12-07 10:14:59.578]Killed by external signal
+.
+26/12/07 10:14:59 WARN YarnSchedulerBackend$YarnSchedulerEndpoint: Requesting driver to remove executor 4 for reason Container from a bad node: container_1796631684516_0003_01_000004 on host: pr-cluster-w-0.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 10:14:59.578]Container killed on request. Exit code is 143
+[2026-12-07 10:14:59.578]Container exited with a non-zero exit code 143. 
+[2026-12-07 10:14:59.578]Killed by external signal
+.
+26/12/07 10:14:59 ERROR YarnScheduler: Lost executor 4 on pr-cluster-w-0.europe-west1-b.c.pagerank-516622.internal: Container from a bad node: container_1796631684516_0003_01_000004 on host: pr-cluster-w-0.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 10:14:59.578]Container killed on request. Exit code is 143
+[2026-12-07 10:14:59.578]Container exited with a non-zero exit code 143. 
+[2026-12-07 10:14:59.578]Killed by external signal
+.
+26/12/07 10:14:59 WARN TaskSetManager: Lost task 0.1 in stage 117.0 (TID 8374) (pr-cluster-w-0.europe-west1-b.c.pagerank-516622.internal executor 4): ExecutorLostFailure (executor 4 exited caused by one of the running tasks) Reason: Container from a bad node: container_1796631684516_0003_01_000004 on host: pr-cluster-w-0.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 10:14:59.578]Container killed on request. Exit code is 143
+[2026-12-07 10:14:59.578]Container exited with a non-zero exit code 143. 
+[2026-12-07 10:14:59.578]Killed by external signal
+.
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_46 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_6 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_43 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_27 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_3 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_42 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_14 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_51 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_33 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_74 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_89 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_71 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_49 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_86 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_48 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_95 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_29 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_77 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_49 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_68 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_70 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_62 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_83 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_55 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_76 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_62 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_69 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_64 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_32 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_77 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_4 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_6 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_61 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_35 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_58 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_34 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_30 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_90 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_73 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_78 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_0 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_69 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_15 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_72 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_42 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_75 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_89 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_0 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_85 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_69 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_56 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_67 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_44 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_48 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_30 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_43 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_14 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_79 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_81 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_86 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_90 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_17 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_15 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_65 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_2 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_56 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_39 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_88 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_23 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_13 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_50 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_81 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_81 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_3 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_51 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_26 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_73 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_72 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_47 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_24 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_65 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_57 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_44 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_12 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_2 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_89 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_77 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_40 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_95 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_41 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_21 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_54 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_80 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_21 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_42 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_60 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_4 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_20 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_60 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_37 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_81 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_29 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_53 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_15 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_23 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_13 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_27 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_23 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_94 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_55 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_66 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_51 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_33 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_7 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_33 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_7 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_60 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_24 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_12 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_22 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_13 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_31 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_66 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_89 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_41 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_34 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_14 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_60 !
+26/12/07 10:15:04 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_87 !
+26/12/07 10:15:04 WARN YarnAllocator: Container from a bad node: container_1796631684516_0003_01_000002 on host: pr-cluster-w-0.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 10:15:04.538]Container killed on request. Exit code is 143
+[2026-12-07 10:15:04.538]Container exited with a non-zero exit code 143. 
+[2026-12-07 10:15:04.539]Killed by external signal
+.
+26/12/07 10:15:04 WARN YarnSchedulerBackend$YarnSchedulerEndpoint: Requesting driver to remove executor 2 for reason Container from a bad node: container_1796631684516_0003_01_000002 on host: pr-cluster-w-0.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 10:15:04.538]Container killed on request. Exit code is 143
+[2026-12-07 10:15:04.538]Container exited with a non-zero exit code 143. 
+[2026-12-07 10:15:04.539]Killed by external signal
+.
+26/12/07 10:15:04 ERROR YarnScheduler: Lost executor 2 on pr-cluster-w-0.europe-west1-b.c.pagerank-516622.internal: Container from a bad node: container_1796631684516_0003_01_000002 on host: pr-cluster-w-0.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 10:15:04.538]Container killed on request. Exit code is 143
+[2026-12-07 10:15:04.538]Container exited with a non-zero exit code 143. 
+[2026-12-07 10:15:04.539]Killed by external signal
+.
+26/12/07 10:15:04 WARN TaskSetManager: Lost task 0.2 in stage 117.0 (TID 8375) (pr-cluster-w-0.europe-west1-b.c.pagerank-516622.internal executor 2): ExecutorLostFailure (executor 2 exited caused by one of the running tasks) Reason: Container from a bad node: container_1796631684516_0003_01_000002 on host: pr-cluster-w-0.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 10:15:04.538]Container killed on request. Exit code is 143
+[2026-12-07 10:15:04.538]Container exited with a non-zero exit code 143. 
+[2026-12-07 10:15:04.539]Killed by external signal
+.
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_7 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_93 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_42 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_75 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_93 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_16 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_85 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_47 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_11 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_10 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_82 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_73 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_29 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_40 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_9 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_76 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_1 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_61 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_82 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_57 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_63 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_5 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_19 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_0 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_73 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_58 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_95 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_39 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_55 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_59 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_33 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_39 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_94 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_35 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_64 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_32 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_29 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_54 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_74 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_25 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_70 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_65 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_38 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_85 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_32 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_31 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_22 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_45 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_87 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_10 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_3 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_9 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_39 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_80 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_67 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_10 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_86 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_77 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_26 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_45 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_34 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_78 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_70 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_85 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_52 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_53 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_10 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_68 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_25 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_73 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_84 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_49 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_69 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_1 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_25 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_53 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_61 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_25 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_19 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_33 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_19 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_70 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_67 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_70 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_47 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_46 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_40 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_25 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_49 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_46 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_63 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_91 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_24 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_85 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_52 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_38 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_47 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_77 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_78 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_48 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_5 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_0 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_17 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_39 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_61 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_54 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_16 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_5 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_82 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_24 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_88 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_80 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_90 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_60 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_45 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_16 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_62 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_12 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_90 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_53 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_32 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_10 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_40 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_59 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_91 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_19 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_19 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_4 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_21 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_80 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_4 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_75 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_24 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_18 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_86 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_41 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_30 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_90 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_55 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_27 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_18 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_12 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_87 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_93 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_9 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_32 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_93 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_79 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_1 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_64 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_53 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_62 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_11 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_36 !
+26/12/07 10:15:09 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_18 !
+26/12/07 10:15:09 WARN YarnAllocator: Container from a bad node: container_1796631684516_0003_01_000003 on host: pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 10:15:09.272]Container killed on request. Exit code is 143
+[2026-12-07 10:15:09.272]Container exited with a non-zero exit code 143. 
+[2026-12-07 10:15:09.272]Killed by external signal
+.
+26/12/07 10:15:09 ERROR YarnScheduler: Lost executor 3 on pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal: Container from a bad node: container_1796631684516_0003_01_000003 on host: pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 10:15:09.272]Container killed on request. Exit code is 143
+[2026-12-07 10:15:09.272]Container exited with a non-zero exit code 143. 
+[2026-12-07 10:15:09.272]Killed by external signal
+.
+26/12/07 10:15:09 WARN YarnSchedulerBackend$YarnSchedulerEndpoint: Requesting driver to remove executor 3 for reason Container from a bad node: container_1796631684516_0003_01_000003 on host: pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 10:15:09.272]Container killed on request. Exit code is 143
+[2026-12-07 10:15:09.272]Container exited with a non-zero exit code 143. 
+[2026-12-07 10:15:09.272]Killed by external signal
+.
+26/12/07 10:15:09 WARN TaskSetManager: Lost task 0.3 in stage 117.0 (TID 8376) (pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal executor 3): ExecutorLostFailure (executor 3 exited caused by one of the running tasks) Reason: Container from a bad node: container_1796631684516_0003_01_000003 on host: pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 10:15:09.272]Container killed on request. Exit code is 143
+[2026-12-07 10:15:09.272]Container exited with a non-zero exit code 143. 
+[2026-12-07 10:15:09.272]Killed by external signal
+.
+26/12/07 10:15:09 ERROR TaskSetManager: Task 0 in stage 117.0 failed 4 times; aborting job
+Traceback (most recent call last):
+  File "/tmp/b31238ea827f4ddeb69b99dac3264161/pagerank_core.py", line 268, in <module>
+    main()
+  File "/tmp/b31238ea827f4ddeb69b99dac3264161/pagerank_core.py", line 238, in main
+    top = top_with_titles(ranks, titles, args.top)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/b31238ea827f4ddeb69b99dac3264161/pagerank_core.py", line 199, in top_with_titles
+    .orderBy(F.col("rank").desc()).select("id", "title", "rank").collect())
+                                                                 ^^^^^^^^^
+  File "/usr/lib/spark/python/lib/pyspark.zip/pyspark/sql/dataframe.py", line 1263, in collect
+  File "/usr/lib/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1322, in __call__
+  File "/usr/lib/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 179, in deco
+  File "/usr/lib/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/protocol.py", line 326, in get_return_value
+py4j.protocol.Py4JJavaError: An error occurred while calling o1681.collectToPython.
+: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 117.0 failed 4 times, most recent failure: Lost task 0.3 in stage 117.0 (TID 8376) (pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal executor 3): ExecutorLostFailure (executor 3 exited caused by one of the running tasks) Reason: Container from a bad node: container_1796631684516_0003_01_000003 on host: pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 10:15:09.272]Container killed on request. Exit code is 143
+[2026-12-07 10:15:09.272]Container exited with a non-zero exit code 143. 
+[2026-12-07 10:15:09.272]Killed by external signal
+.
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2856)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2792)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2791)
+	at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62)
+	at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55)
+	at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49)
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2791)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1247)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1247)
+	at scala.Option.foreach(Option.scala:407)
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1247)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3061)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2994)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2983)
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49)
+	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:989)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2460)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2481)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2500)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2525)
+	at org.apache.spark.rdd.RDD.$anonfun$collect$1(RDD.scala:1080)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
+	at org.apache.spark.rdd.RDD.withScope(RDD.scala:441)
+	at org.apache.spark.rdd.RDD.collect(RDD.scala:1079)
+	at org.apache.spark.sql.execution.SparkPlan.executeCollect(SparkPlan.scala:448)
+	at org.apache.spark.sql.Dataset.$anonfun$collectToPython$1(Dataset.scala:4149)
+	at org.apache.spark.sql.Dataset.$anonfun$withAction$2(Dataset.scala:4323)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:551)
+	at org.apache.spark.sql.Dataset.$anonfun$withAction$1(Dataset.scala:4321)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
+	at org.apache.spark.sql.Dataset.withAction(Dataset.scala:4321)
+	at org.apache.spark.sql.Dataset.collectToPython(Dataset.scala:4146)
+	at jdk.internal.reflect.GeneratedMethodAccessor134.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+ERROR: (gcloud.dataproc.jobs.submit.pyspark) Job [b31238ea827f4ddeb69b99dac3264161] failed with error:
+Google Cloud Dataproc Agent reports job failure. If logs are available, they can be found at:
+https://console.cloud.google.com/dataproc/jobs/b31238ea827f4ddeb69b99dac3264161?project=pagerank-516622&region=europe-west1
+gcloud dataproc jobs wait 'b31238ea827f4ddeb69b99dac3264161' --region 'europe-west1' --project 'pagerank-516622'
+https://console.cloud.google.com/storage/browser/dataproc-staging-europe-west1-255978114411-4m7ltlto/google-cloud-dataproc-metainfo/c7ef9bc2-78b3-4889-90ad-161c5a4d8c9c/jobs/b31238ea827f4ddeb69b99dac3264161/
+gs://dataproc-staging-europe-west1-255978114411-4m7ltlto/google-cloud-dataproc-metainfo/c7ef9bc2-78b3-4889-90ad-161c5a4d8c9c/jobs/b31238ea827f4ddeb69b99dac3264161/driveroutput.*
+Job [967e26098a5448fdafe20437e8d39d1f] submitted.
+Waiting for job output...
+26/12/07 20:45:27 INFO SparkEnv: Registering MapOutputTracker
+26/12/07 20:45:27 INFO SparkEnv: Registering BlockManagerMaster
+26/12/07 20:45:27 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/07 20:45:27 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/07 20:45:28 INFO MetricsConfig: Loaded properties from hadoop-metrics2.properties
+26/12/07 20:45:28 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+26/12/07 20:45:28 INFO MetricsSystemImpl: google-hadoop-file-system metrics system started
+26/12/07 20:45:28 INFO DataprocSparkPlugin: Registered 188 driver metrics
+26/12/07 20:45:29 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.14:8032
+26/12/07 20:45:29 INFO AHSProxy: Connecting to Application History server at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.14:10200
+26/12/07 20:45:30 INFO Configuration: resource-types.xml not found
+26/12/07 20:45:30 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/12/07 20:45:32 INFO YarnClientImpl: Submitted application application_1796674963669_0001
+26/12/07 20:45:33 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.14:8030
+26/12/07 20:45:35 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/12/07 20:45:35 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://dataproc-temp-europe-west1-255978114411-xoiwdnh1/b76ccaf6-0841-4920-93d3-2ee998285723/spark-job-history/application_1796674963669_0001.inprogress [CONTEXT ratelimit_period="1 MINUTES" ]
+26/12/07 20:45:52 WARN SimpleTableFunctionRegistry: The function read_files replaced a previously registered function.
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_31 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_46 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_18 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_6 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_85 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_10 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_51 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_82 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_73 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_29 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_9 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_76 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_91 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_89 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_38 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_1 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_18 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_35 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_29 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_44 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_75 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_0 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_68 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_78 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_8 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_55 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_17 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_83 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_33 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_39 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_62 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_94 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_35 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_83 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_31 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_25 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_38 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_76 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_30 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_95 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_84 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_69 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_31 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_45 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_17 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_69 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_52 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_67 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_23 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_52 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_28 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_45 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_66 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_37 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_71 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_0 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_30 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_78 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_52 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_92 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_34 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_10 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_44 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_38 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_48 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_43 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_1 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_17 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_53 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_66 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_58 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_21 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_39 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_88 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_18 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_50 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_59 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_67 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_47 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_76 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_83 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_79 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_11 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_16 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_91 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_73 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_24 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_68 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_72 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_42 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_52 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_9 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_8 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_24 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_70 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_59 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_27 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_48 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_92 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_44 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_12 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_24 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_5 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_2 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_63 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_91 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_77 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_82 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_61 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_21 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_16 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_52 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_54 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_16 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_5 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_21 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_60 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_4 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_80 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_60 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_60 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_45 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_10 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_84 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_94 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_37 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_81 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_2 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_92 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_62 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_26 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_68 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_91 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_50 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_53 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_8 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_22 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_59 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_91 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_8 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_65 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_4 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_75 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_33 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_77 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_18 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_86 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_40 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_60 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_55 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_12 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_95 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_6 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_87 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_57 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_34 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_36 !
+26/12/07 21:10:19 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_18 !
+26/12/07 21:10:19 WARN YarnAllocator: Container from a bad node: container_1796674963669_0001_01_000004 on host: pr-cluster-w-0.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 21:10:19.390]Container killed on request. Exit code is 143
+[2026-12-07 21:10:19.391]Container exited with a non-zero exit code 143. 
+[2026-12-07 21:10:19.393]Killed by external signal
+.
+26/12/07 21:10:19 WARN YarnSchedulerBackend$YarnSchedulerEndpoint: Requesting driver to remove executor 4 for reason Container from a bad node: container_1796674963669_0001_01_000004 on host: pr-cluster-w-0.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 21:10:19.390]Container killed on request. Exit code is 143
+[2026-12-07 21:10:19.391]Container exited with a non-zero exit code 143. 
+[2026-12-07 21:10:19.393]Killed by external signal
+.
+26/12/07 21:10:19 ERROR YarnScheduler: Lost executor 4 on pr-cluster-w-0.europe-west1-b.c.pagerank-516622.internal: Container from a bad node: container_1796674963669_0001_01_000004 on host: pr-cluster-w-0.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 21:10:19.390]Container killed on request. Exit code is 143
+[2026-12-07 21:10:19.391]Container exited with a non-zero exit code 143. 
+[2026-12-07 21:10:19.393]Killed by external signal
+.
+26/12/07 21:10:19 WARN TaskSetManager: Lost task 0.0 in stage 117.0 (TID 8373) (pr-cluster-w-0.europe-west1-b.c.pagerank-516622.internal executor 4): ExecutorLostFailure (executor 4 exited caused by one of the running tasks) Reason: Container from a bad node: container_1796674963669_0001_01_000004 on host: pr-cluster-w-0.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 21:10:19.390]Container killed on request. Exit code is 143
+[2026-12-07 21:10:19.391]Container exited with a non-zero exit code 143. 
+[2026-12-07 21:10:19.393]Killed by external signal
+.
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_7 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_57 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_42 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_74 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_75 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_27 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_85 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_93 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_48 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_20 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_61 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_14 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_40 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_15 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_50 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_74 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_81 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_5 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_19 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_89 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_41 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_94 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_7 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_58 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_51 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_21 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_22 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_56 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_12 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_74 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_35 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_93 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_62 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_85 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_48 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_59 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_3 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_35 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_72 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_58 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_86 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_31 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_80 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_90 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_73 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_10 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_28 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_15 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_37 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_34 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_45 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_43 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_81 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_30 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_86 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_69 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_81 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_62 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_15 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_54 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_61 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_25 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_19 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_67 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_15 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_74 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_3 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_93 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_31 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_46 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_81 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_25 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_75 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_81 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_3 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_58 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_59 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_85 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_35 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_51 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_65 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_75 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_27 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_67 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_89 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_26 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_44 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_53 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_34 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_66 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_90 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_26 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_49 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_65 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_14 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_6 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_42 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_88 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_2 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_20 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_90 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_40 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_29 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_73 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_50 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_43 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_23 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_71 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_10 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_29 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_40 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_51 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_94 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_66 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_67 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_3 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_22 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_7 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_82 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_33 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_88 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_78 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_63 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_13 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_66 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_7 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_41 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_9 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_1 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_36 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_53 !
+26/12/07 21:10:25 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_14 !
+26/12/07 21:10:26 WARN YarnAllocator: Container from a bad node: container_1796674963669_0001_01_000001 on host: pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 21:10:26.111]Container killed on request. Exit code is 143
+[2026-12-07 21:10:26.113]Container exited with a non-zero exit code 143. 
+[2026-12-07 21:10:26.114]Killed by external signal
+.
+26/12/07 21:10:26 WARN YarnSchedulerBackend$YarnSchedulerEndpoint: Requesting driver to remove executor 1 for reason Container from a bad node: container_1796674963669_0001_01_000001 on host: pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 21:10:26.111]Container killed on request. Exit code is 143
+[2026-12-07 21:10:26.113]Container exited with a non-zero exit code 143. 
+[2026-12-07 21:10:26.114]Killed by external signal
+.
+26/12/07 21:10:26 ERROR YarnScheduler: Lost executor 1 on pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal: Container from a bad node: container_1796674963669_0001_01_000001 on host: pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 21:10:26.111]Container killed on request. Exit code is 143
+[2026-12-07 21:10:26.113]Container exited with a non-zero exit code 143. 
+[2026-12-07 21:10:26.114]Killed by external signal
+.
+26/12/07 21:10:26 WARN TaskSetManager: Lost task 0.1 in stage 117.0 (TID 8374) (pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal executor 1): ExecutorLostFailure (executor 1 exited caused by one of the running tasks) Reason: Container from a bad node: container_1796674963669_0001_01_000001 on host: pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 21:10:26.111]Container killed on request. Exit code is 143
+[2026-12-07 21:10:26.113]Container exited with a non-zero exit code 143. 
+[2026-12-07 21:10:26.114]Killed by external signal
+.
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_4 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_0 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_84 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_20 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_47 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_74 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_28 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_43 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_38 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_76 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_86 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_80 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_79 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_95 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_54 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_46 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_77 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_49 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_37 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_92 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_50 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_58 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_39 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_63 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_43 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_87 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_83 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_32 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_47 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_54 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_57 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_55 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_70 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_64 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_72 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_77 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_32 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_4 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_61 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_10 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_27 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_9 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_39 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_34 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_30 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_54 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_87 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_0 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_86 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_77 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_69 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_71 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_89 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_11 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_70 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_85 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_1 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_56 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_11 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_69 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_68 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_25 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_73 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_84 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_47 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_25 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_79 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_88 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_46 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_52 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_92 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_56 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_30 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_76 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_13 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_70 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_70 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_41 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_46 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_66 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_20 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_26 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_83 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_17 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_13 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_91 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_23 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_9 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_38 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_47 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_28 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_77 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_48 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_17 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_89 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_39 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_3 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_95 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_5 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_54 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_22 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_41 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_46 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_21 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_25 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_42 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_36 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_16 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_35 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_87 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_95 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_9 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_8 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_15 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_13 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_80 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_27 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_34 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_58 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_5 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_19 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_64 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_5 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_68 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_68 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_20 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_63 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_92 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_44 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_55 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_60 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_30 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_31 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_62 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_20 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_27 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_7 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_18 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_17 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_1 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_93 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_79 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_64 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_19 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_62 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_11 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_1 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_36 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_60 !
+26/12/07 21:10:33 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_87 !
+26/12/07 21:10:33 WARN YarnAllocator: Container from a bad node: container_1796674963669_0001_01_000002 on host: pr-cluster-w-0.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 21:10:33.792]Container killed on request. Exit code is 143
+[2026-12-07 21:10:33.792]Container exited with a non-zero exit code 143. 
+[2026-12-07 21:10:33.793]Killed by external signal
+.
+26/12/07 21:10:33 WARN YarnSchedulerBackend$YarnSchedulerEndpoint: Requesting driver to remove executor 2 for reason Container from a bad node: container_1796674963669_0001_01_000002 on host: pr-cluster-w-0.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 21:10:33.792]Container killed on request. Exit code is 143
+[2026-12-07 21:10:33.792]Container exited with a non-zero exit code 143. 
+[2026-12-07 21:10:33.793]Killed by external signal
+.
+26/12/07 21:10:33 ERROR YarnScheduler: Lost executor 2 on pr-cluster-w-0.europe-west1-b.c.pagerank-516622.internal: Container from a bad node: container_1796674963669_0001_01_000002 on host: pr-cluster-w-0.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 21:10:33.792]Container killed on request. Exit code is 143
+[2026-12-07 21:10:33.792]Container exited with a non-zero exit code 143. 
+[2026-12-07 21:10:33.793]Killed by external signal
+.
+26/12/07 21:10:33 WARN TaskSetManager: Lost task 0.2 in stage 117.0 (TID 8375) (pr-cluster-w-0.europe-west1-b.c.pagerank-516622.internal executor 2): ExecutorLostFailure (executor 2 exited caused by one of the running tasks) Reason: Container from a bad node: container_1796674963669_0001_01_000002 on host: pr-cluster-w-0.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 21:10:33.792]Container killed on request. Exit code is 143
+[2026-12-07 21:10:33.792]Container exited with a non-zero exit code 143. 
+[2026-12-07 21:10:33.793]Killed by external signal
+.
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_93 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_43 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_83 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_29 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_16 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_71 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_3 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_42 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_14 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_11 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_57 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_33 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_28 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_71 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_26 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_61 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_76 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_49 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_48 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_16 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_82 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_71 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_57 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_41 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_4 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_63 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_79 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_73 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_13 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_95 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_72 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_70 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_59 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_88 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_36 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_64 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_29 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_45 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_49 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_65 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_38 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_32 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_61 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_6 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_22 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_87 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_36 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_13 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_84 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_50 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_15 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_78 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_14 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_6 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_32 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_12 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_72 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_42 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_26 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_84 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_75 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_85 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_56 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_53 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_67 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_14 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_49 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_79 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_86 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_90 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_56 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_11 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_69 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_23 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_65 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_64 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_2 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_33 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_19 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_23 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_82 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_78 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_40 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_49 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_74 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_63 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_51 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_47 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_72 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_78 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_94 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_57 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_33 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_0 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_65 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_40 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_56 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_28 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_80 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_82 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_24 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_0 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_2 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_88 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_6 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_2 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_45 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_12 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_53 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_90 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_44 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_32 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_23 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_94 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_55 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_19 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_4 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_440_21 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_51 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_37 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_360_8 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_80 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_24 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_7 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_24 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_41 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_22 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_90 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_37 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_460_55 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_89 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_12 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_93 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_13_32 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_340_39 !
+26/12/07 21:10:41 WARN BlockManagerMasterEndpoint: No more replicas available for rdd_400_64 !
+26/12/07 21:10:41 WARN YarnAllocator: Container from a bad node: container_1796674963669_0001_01_000003 on host: pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 21:10:41.203]Container killed on request. Exit code is 143
+[2026-12-07 21:10:41.203]Container exited with a non-zero exit code 143. 
+[2026-12-07 21:10:41.203]Killed by external signal
+.
+26/12/07 21:10:41 ERROR YarnScheduler: Lost executor 3 on pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal: Container from a bad node: container_1796674963669_0001_01_000003 on host: pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 21:10:41.203]Container killed on request. Exit code is 143
+[2026-12-07 21:10:41.203]Container exited with a non-zero exit code 143. 
+[2026-12-07 21:10:41.203]Killed by external signal
+.
+26/12/07 21:10:41 WARN YarnSchedulerBackend$YarnSchedulerEndpoint: Requesting driver to remove executor 3 for reason Container from a bad node: container_1796674963669_0001_01_000003 on host: pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 21:10:41.203]Container killed on request. Exit code is 143
+[2026-12-07 21:10:41.203]Container exited with a non-zero exit code 143. 
+[2026-12-07 21:10:41.203]Killed by external signal
+.
+26/12/07 21:10:41 WARN TaskSetManager: Lost task 0.3 in stage 117.0 (TID 8376) (pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal executor 3): ExecutorLostFailure (executor 3 exited caused by one of the running tasks) Reason: Container from a bad node: container_1796674963669_0001_01_000003 on host: pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 21:10:41.203]Container killed on request. Exit code is 143
+[2026-12-07 21:10:41.203]Container exited with a non-zero exit code 143. 
+[2026-12-07 21:10:41.203]Killed by external signal
+.
+26/12/07 21:10:41 ERROR TaskSetManager: Task 0 in stage 117.0 failed 4 times; aborting job
+Traceback (most recent call last):
+  File "/tmp/967e26098a5448fdafe20437e8d39d1f/pagerank_core.py", line 268, in <module>
+    main()
+  File "/tmp/967e26098a5448fdafe20437e8d39d1f/pagerank_core.py", line 238, in main
+    top = top_with_titles(ranks, titles, args.top)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/967e26098a5448fdafe20437e8d39d1f/pagerank_core.py", line 199, in top_with_titles
+    .orderBy(F.col("rank").desc()).select("id", "title", "rank").collect())
+                                                                 ^^^^^^^^^
+  File "/usr/lib/spark/python/lib/pyspark.zip/pyspark/sql/dataframe.py", line 1263, in collect
+  File "/usr/lib/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/java_gateway.py", line 1322, in __call__
+  File "/usr/lib/spark/python/lib/pyspark.zip/pyspark/errors/exceptions/captured.py", line 179, in deco
+  File "/usr/lib/spark/python/lib/py4j-0.10.9.7-src.zip/py4j/protocol.py", line 326, in get_return_value
+py4j.protocol.Py4JJavaError: An error occurred while calling o1681.collectToPython.
+: org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 117.0 failed 4 times, most recent failure: Lost task 0.3 in stage 117.0 (TID 8376) (pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal executor 3): ExecutorLostFailure (executor 3 exited caused by one of the running tasks) Reason: Container from a bad node: container_1796674963669_0001_01_000003 on host: pr-cluster-w-1.europe-west1-b.c.pagerank-516622.internal. Exit status: 143. Diagnostics: [2026-12-07 21:10:41.203]Container killed on request. Exit code is 143
+[2026-12-07 21:10:41.203]Container exited with a non-zero exit code 143. 
+[2026-12-07 21:10:41.203]Killed by external signal
+.
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2856)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2792)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2791)
+	at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62)
+	at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55)
+	at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49)
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2791)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1247)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1247)
+	at scala.Option.foreach(Option.scala:407)
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1247)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3061)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2994)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2983)
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49)
+	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:989)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2460)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2481)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2500)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2525)
+	at org.apache.spark.rdd.RDD.$anonfun$collect$1(RDD.scala:1080)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:151)
+	at org.apache.spark.rdd.RDDOperationScope$.withScope(RDDOperationScope.scala:112)
+	at org.apache.spark.rdd.RDD.withScope(RDD.scala:441)
+	at org.apache.spark.rdd.RDD.collect(RDD.scala:1079)
+	at org.apache.spark.sql.execution.SparkPlan.executeCollect(SparkPlan.scala:448)
+	at org.apache.spark.sql.Dataset.$anonfun$collectToPython$1(Dataset.scala:4149)
+	at org.apache.spark.sql.Dataset.$anonfun$withAction$2(Dataset.scala:4323)
+	at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:551)
+	at org.apache.spark.sql.Dataset.$anonfun$withAction$1(Dataset.scala:4321)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
+	at org.apache.spark.sql.Dataset.withAction(Dataset.scala:4321)
+	at org.apache.spark.sql.Dataset.collectToPython(Dataset.scala:4146)
+	at jdk.internal.reflect.GeneratedMethodAccessor133.invoke(Unknown Source)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+ERROR: (gcloud.dataproc.jobs.submit.pyspark) Job [967e26098a5448fdafe20437e8d39d1f] failed with error:
+Google Cloud Dataproc Agent reports job failure. If logs are available, they can be found at:
+https://console.cloud.google.com/dataproc/jobs/967e26098a5448fdafe20437e8d39d1f?project=pagerank-516622&region=europe-west1
+gcloud dataproc jobs wait '967e26098a5448fdafe20437e8d39d1f' --region 'europe-west1' --project 'pagerank-516622'
+https://console.cloud.google.com/storage/browser/dataproc-staging-europe-west1-255978114411-4m7ltlto/google-cloud-dataproc-metainfo/b76ccaf6-0841-4920-93d3-2ee998285723/jobs/967e26098a5448fdafe20437e8d39d1f/
+gs://dataproc-staging-europe-west1-255978114411-4m7ltlto/google-cloud-dataproc-metainfo/b76ccaf6-0841-4920-93d3-2ee998285723/jobs/967e26098a5448fdafe20437e8d39d1f/driveroutput.*
+Job [199e56eda4e64f0e8b842149d3937ce6] submitted.
+Waiting for job output...
+26/12/07 22:00:14 INFO SparkEnv: Registering MapOutputTracker
+26/12/07 22:00:14 INFO SparkEnv: Registering BlockManagerMaster
+26/12/07 22:00:14 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/07 22:00:14 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/07 22:00:16 INFO MetricsConfig: Loaded properties from hadoop-metrics2.properties
+26/12/07 22:00:16 INFO MetricsSystemImpl: Scheduled Metric snapshot period at 10 second(s).
+26/12/07 22:00:16 INFO MetricsSystemImpl: google-hadoop-file-system metrics system started
+26/12/07 22:00:16 INFO DataprocSparkPlugin: Registered 188 driver metrics
+26/12/07 22:00:16 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.14:8032
+26/12/07 22:00:17 INFO AHSProxy: Connecting to Application History server at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.14:10200
+26/12/07 22:00:17 INFO Configuration: resource-types.xml not found
+26/12/07 22:00:17 INFO ResourceUtils: Unable to find 'resource-types.xml'.
+26/12/07 22:00:18 INFO YarnClientImpl: Submitted application application_1796674963669_0002
+26/12/07 22:00:19 INFO DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at pr-cluster-m.europe-west1-b.c.pagerank-516622.internal./10.132.0.14:8030
+26/12/07 22:00:21 INFO GoogleCloudStorageImpl: Ignoring exception of type GoogleJsonResponseException; verified object already exists with desired state.
+26/12/07 22:00:22 INFO GoogleHadoopOutputStream: hflush(): No-op due to rate limit (RateLimiter[stableRate=0.2qps]): readers will *not* yet see flushed data for gs://dataproc-temp-europe-west1-255978114411-xoiwdnh1/b76ccaf6-0841-4920-93d3-2ee998285723/spark-job-history/application_1796674963669_0002.inprogress [CONTEXT ratelimit_period="1 MINUTES" ]
+26/12/07 22:00:36 WARN SimpleTableFunctionRegistry: The function read_files replaced a previously registered function.
