@@ -1,7 +1,7 @@
 # PageRank et PageRank personnalisé (Nantes) sur Google Cloud Dataproc : PySpark DataFrame
 
 **Projet** : pagerank-wikipedia
-**Noms** : Sara Meziane · **URL du dépôt** : https://github.com/SaraMez/PageRank---Large-Scale-Data-Management
+**Noms** : Sara Meziane 
 **Dataset** : WikiLinkGraphs, Wikipedia EN, 1er mars 2018 (`enwiki.wikilink_graph.2018-03-01.csv.gz`, 2,4 Go compressé)
 **Date** : Décembre 2026
 **Région GCP** : europe-west1
