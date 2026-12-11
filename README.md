@@ -6,9 +6,6 @@
 **Date** : Décembre 2026
 **Région GCP** : europe-west1
 
-> **En bref** : le centre de Wikipedia est **United States** (PR = 1,415·10⁻³, plus de 2× le deuxième).
-> Sur le graphe complet (163 M de liens), le temps par itération passe de **48,6 s** (2 workers) à **17,4 s**
-> (6 workers) : accélération **2,8×** pour un idéal de 3×. PR et PPR ont des temps identiques au bruit près.
 
 ##  Objectif du projet
 
