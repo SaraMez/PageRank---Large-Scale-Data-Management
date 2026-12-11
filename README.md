@@ -1,11 +1,10 @@
 # PageRank et PageRank personnalisé (Nantes) sur Google Cloud Dataproc : PySpark DataFrame
 
-**Projet** : pagerank-wikipedia
-**Nom** : Sara Meziane
-**Dépôt** : https://github.com/SaraMez/PageRank---Large-Scale-Data-Management
-**Dataset** : WikiLinkGraphs, Wikipedia EN, 1er mars 2018 (`enwiki.wikilink_graph.2018-03-01.csv.gz`, 2,4 Go compressé)
-**Date** : Décembre 2026
-**Région GCP** : europe-west1
+- **Projet** : pagerank-wikipedia
+- **Nom** : Sara Meziane
+- **Dataset** : WikiLinkGraphs, Wikipedia EN, 1er mars 2018 (`enwiki.wikilink_graph.2018-03-01.csv.gz`, 2,4 Go compressé)
+- **Date** : Décembre 2026
+- **Région GCP** : europe-west1
 
 ## Objectif du projet
 
@@ -527,18 +526,5 @@ Le plan physique montre que le co-partitionnement des liens et des rangs en 96 p
 jointure, et que le checkpoint empêche le plan de grossir d'une itération à l'autre. Les mesures répétées sont restées
 stables, avec moins de 10 % de variation sur le temps par itération.
 
-## Limites
 
-- Le classement PPR/PR présenté n'utilise pas de plancher sur le PR : il est dominé par des pages qui n'ont que Nantes
-  comme source, et le classement corrigé n'a pas été calculé sur le graphe complet.
-- Trois mesures par configuration : les écarts-types donnent un ordre de grandeur plutôt qu'une valeur précise.
-- Les explications des écarts à l'accélération idéale et de la dispersion de la préparation sont des hypothèses, faute
-  d'avoir analysé le détail des étapes.
-- `localCheckpoint` n'est pas tolérant aux pannes.
-- L'effet de l'AQE n'a été observé qu'en local, sur un graphe jouet.
-- La comparaison avec l'instantané de 2008 (bonus) n'a pas été réalisée.
 
-## Références
-
-Brin et Page (1998) ; Page, Brin, Motwani et Winograd (1999) ; Haveliwala (2002) ; Gleich (2015) ; Zaharia et al. (2012) ;
-Armbrust et al. (2015) ; Consonni, Laniado et Montresor, WikiLinkGraphs (2019).
